@@ -267,7 +267,7 @@ class ResidentProfilePage extends StatelessWidget {
                       Expanded(
                         child: _StatPill(
                           value: '$completedReports/$totalReports',
-                          label: 'Perbaikan beres',
+                          label: 'Selesai',
                         ),
                       ),
                       const SizedBox(width: 8),
