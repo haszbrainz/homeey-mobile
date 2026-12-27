@@ -21,6 +21,7 @@ import 'package:homeey_mobile/features/auth/presentation/pages/reset_password_pa
 import 'package:homeey_mobile/features/auth/presentation/pages/splash_page.dart';
 import 'package:homeey_mobile/features/resident/domain/entities/rapor_rumah.dart';
 import 'package:homeey_mobile/features/resident/domain/entities/ticket.dart';
+import 'package:homeey_mobile/features/resident/presentation/pages/resident_detail_page.dart';
 import 'package:homeey_mobile/features/resident/presentation/pages/resident_profile_page.dart';
 import 'package:homeey_mobile/features/safety/domain/entities/safety_report.dart';
 import 'package:homeey_mobile/features/services/domain/entities/service_order.dart';
@@ -44,14 +45,10 @@ class _FakeThemeCubit extends Cubit<HomeeyThemeMode> implements ThemeCubit {
 }
 
 class _FakeAuthRepository implements AuthRepository {
-  _FakeAuthRepository({
-    this.initialProfile,
-    this.initialHistory = const <UnitOccupantRecord>[],
-  });
+  _FakeAuthRepository({this.initialProfile});
 
   final _controller = StreamController<AuthChangeEvent>.broadcast();
   UserProfile? initialProfile;
-  List<UnitOccupantRecord> initialHistory;
 
   @override
   Stream<AuthChangeEvent> get onAuthStateChange => _controller.stream;
@@ -108,18 +105,16 @@ class _FakeAuthRepository implements AuthRepository {
   @override
   Future<List<UnitOccupantRecord>> getUnitOccupantHistory({
     required UserProfile currentProfile,
-  }) async => initialHistory.isNotEmpty
-      ? initialHistory
-      : [
-          UnitOccupantRecord(
-            id: 'h-1',
-            unitCode: currentProfile.unitCode ?? 'B-12',
-            occupantName: currentProfile.fullName,
-            residentType: currentProfile.residentType,
-            startedAt: DateTime(2025, 11, 20),
-            handoverNote: 'Penghuni awal',
-          ),
-        ];
+  }) async => [
+    UnitOccupantRecord(
+      id: 'h-1',
+      unitCode: currentProfile.unitCode ?? 'B-12',
+      occupantName: currentProfile.fullName,
+      residentType: currentProfile.residentType,
+      startedAt: DateTime(2025, 11, 20),
+      handoverNote: 'Penghuni awal',
+    ),
+  ];
 
   void dispose() => _controller.close();
 }
@@ -664,15 +659,16 @@ void main() {
     );
 
     testWidgets(
-      'Profil menampilkan statistik & riwayat penghuni rumah (baca saja tanpa tombol serah terima)',
+      'Profil rapi dengan menu Detail diri (tanpa summary/riwayat akun) dan form Detail diri ter-render lengkap',
       (tester) async {
         const currentOwner = UserProfile(
           id: 'u-b12',
           estateId: 'e-1',
           username: 'arif',
-          fullName: 'Hendra Wijaya',
+          fullName: 'Arif Pratama',
           role: 'penghuni',
           unitCode: 'B-12',
+          residentEmail: 'arif@email.com',
           phoneWa: '6281299998888',
           isResidentProfileComplete: true,
           isActive: true,
@@ -680,28 +676,7 @@ void main() {
           consentDeveloperTech: true,
           consentWa: true,
         );
-        final repo = _FakeAuthRepository(
-          initialProfile: currentOwner,
-          initialHistory: [
-            UnitOccupantRecord(
-              id: 'h-2',
-              unitCode: 'B-12',
-              occupantName: 'Hendra Wijaya',
-              residentType: 'pemilik',
-              startedAt: DateTime(2026, 12, 27),
-              handoverNote: 'Reset pengelola untuk pemilik baru',
-            ),
-            UnitOccupantRecord(
-              id: 'h-1',
-              unitCode: 'B-12',
-              occupantName: 'Arif Pratama',
-              residentType: 'pemilik',
-              startedAt: DateTime(2025, 11, 20),
-              endedAt: DateTime(2026, 12, 27),
-              handoverNote: 'Penghuni awal',
-            ),
-          ],
-        );
+        final repo = _FakeAuthRepository(initialProfile: currentOwner);
         final bloc = _createTestAuthBloc(repo);
         final themeCubit = _FakeThemeCubit();
         addTearDown(() async {
@@ -727,12 +702,33 @@ void main() {
           ),
         );
         await tester.pump();
-        expect(find.text('Statistik & riwayat rumah'), findsOneWidget);
-        expect(find.text('Hendra Wijaya'), findsWidgets);
         expect(find.text('Arif Pratama'), findsOneWidget);
-        expect(find.text('Aktif'), findsOneWidget);
-        expect(find.text('Sebelumnya'), findsOneWidget);
-        expect(find.text('Serah terima ke penghuni baru'), findsNothing);
+        expect(find.text('Detail diri'), findsOneWidget);
+        expect(find.text('Statistik & riwayat rumah'), findsNothing);
+        expect(find.text('Riwayat penghuni'), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          BlocProvider<AuthBloc>.value(
+            value: bloc,
+            child: MaterialApp(
+              theme: HomeeyTheme.build(HomeeyThemeMode.light),
+              home: const MediaQuery(
+                data: MediaQueryData(
+                  size: Size(360, 780),
+                  textScaler: TextScaler.linear(1.2),
+                ),
+                child: ResidentDetailPage(),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(find.text('Detail diri'), findsOneWidget);
+        expect(find.text('Nama lengkap'), findsOneWidget);
+        expect(find.text('Email'), findsOneWidget);
+        expect(find.text('Nomor HP / WhatsApp'), findsOneWidget);
+        expect(find.text('Simpan perubahan'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

@@ -348,7 +348,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           .update({
             'full_name': cleanName,
             'phone_wa': phoneWa,
-            'resident_email': cleanEmail,
+            'resident_email': cleanEmail.isEmpty ? null : cleanEmail,
             'resident_type': residentType,
             'is_resident_profile_complete': true,
             'moved_in_at': movedIn.toIso8601String(),
@@ -386,7 +386,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         unitCode: unitCode,
         occupantName: cleanName,
         residentType: residentType,
-        contactEmail: cleanEmail,
+        contactEmail: cleanEmail.isEmpty ? '' : cleanEmail,
         contactPhone: phoneWa,
         startedAt: movedIn,
         handoverNote: isInitialOnboarding
