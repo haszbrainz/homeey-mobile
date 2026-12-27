@@ -9,7 +9,6 @@ import 'package:homeey_mobile/features/auth/presentation/pages/login_page.dart';
 import 'package:homeey_mobile/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:homeey_mobile/features/auth/presentation/pages/splash_page.dart';
 import 'package:homeey_mobile/features/resident/presentation/pages/create_ticket_wizard_page.dart';
-import 'package:homeey_mobile/features/resident/presentation/pages/house_handover_page.dart';
 import 'package:homeey_mobile/features/resident/presentation/pages/maintenance_schedule_page.dart';
 import 'package:homeey_mobile/features/resident/presentation/pages/resident_shell_page.dart';
 import 'package:homeey_mobile/features/resident/presentation/pages/ticket_detail_page.dart';
@@ -130,10 +129,6 @@ class AppRouter {
       GoRoute(
         path: '/resident/complete-profile',
         builder: (_, _) => const CompleteResidentProfilePage(),
-      ),
-      GoRoute(
-        path: '/resident/handover',
-        builder: (_, _) => const HouseHandoverPage(),
       ),
       GoRoute(
         path: '/resident/create-ticket',

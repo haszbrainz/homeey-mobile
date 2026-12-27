@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:homeey_mobile/core/theme/homeey_theme.dart';
 import 'package:homeey_mobile/core/utils/formatters.dart';
 import 'package:homeey_mobile/core/utils/whatsapp_share_helper.dart';
 import 'package:homeey_mobile/features/auth/domain/entities/unit_occupant_record.dart';
 import 'package:homeey_mobile/features/auth/domain/entities/user_profile.dart';
 import 'package:homeey_mobile/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:homeey_mobile/features/resident/domain/entities/rapor_rumah.dart';
+import 'package:homeey_mobile/features/resident/presentation/bloc/resident_dashboard_cubit.dart';
+import 'package:homeey_mobile/features/resident/presentation/bloc/resident_tickets_bloc.dart';
 import 'package:homeey_mobile/shared/presentation/widgets/glass_card.dart';
 import 'package:homeey_mobile/shared/presentation/widgets/primary_cta_button.dart';
 import 'package:homeey_mobile/shared/presentation/widgets/status_chip.dart';
@@ -76,6 +78,24 @@ class ResidentProfilePage extends StatelessWidget {
         final hasPhone = phone.isNotEmpty;
         final email = profile.residentEmail?.trim() ?? '';
         final history = state.occupantHistory;
+
+        // Read live unit statistics safely (also works if cubits aren't provided in isolated widget tests)
+        final dashboardState = _maybeWatch<ResidentDashboardCubit>(
+          context,
+        )?.state;
+        final ticketsState = _maybeWatch<ResidentTicketsBloc>(context)?.state;
+        final rapor =
+            dashboardState?.data?.rapor ??
+            RaporRumah.perfect(profile.unitCode ?? '');
+        final totalReports = ticketsState?.tickets.length ?? 0;
+        final completedReports =
+            ticketsState?.tickets.where((t) => t.isCompleted).length ?? 0;
+        final warrantyEnd =
+            dashboardState?.data?.unitInfo.warrantyEndDate ??
+            DateTime(2027, 11, 24);
+        final remainingMonths = HomeeyFormatters.remainingMonthsUntil(
+          warrantyEnd,
+        );
 
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
@@ -190,7 +210,7 @@ class ResidentProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'Akun rumah & riwayat penghuni',
+              'Statistik & riwayat rumah',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 10),
@@ -221,12 +241,12 @@ class ResidentProfilePage extends StatelessWidget {
                           crossAxisAlignment: .start,
                           children: [
                             Text(
-                              'Akun permanen Blok ${profile.unitCode ?? '-'}',
+                              'Rekam jejak Blok ${profile.unitCode ?? '-'}',
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Semua riwayat Rapor Rumah, perbaikan, dan garansi tetap utuh saat rumah dijual atau berganti penghuni.',
+                              'Semua skor Rapor Rumah, perbaikan, dan garansi tercatat permanen di unit ini dari awal hingga sekarang.',
                               style: Theme.of(context).textTheme.labelSmall,
                             ),
                           ],
@@ -234,19 +254,51 @@ class ResidentProfilePage extends StatelessWidget {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _StatPill(
+                          value: '${rapor.total}/100',
+                          label: 'Rapor rumah',
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _StatPill(
+                          value: '$completedReports/$totalReports',
+                          label: 'Perbaikan beres',
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _StatPill(
+                          value: '$remainingMonths bln',
+                          label: 'Sisa garansi',
+                        ),
+                      ),
+                    ],
+                  ),
                   if (history.isNotEmpty) ...[
                     const SizedBox(height: 16),
+                    Text(
+                      'Riwayat penghuni',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: hc.ink,
+                        fontSize: 13,
+                        fontWeight: .w600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     for (var i = 0; i < history.length; i++) ...[
-                      if (i > 0) const SizedBox(height: 10),
+                      if (i > 0) const SizedBox(height: 8),
                       _OccupantHistoryTile(record: history[i]),
                     ],
                   ],
-                  const SizedBox(height: 16),
-                  PrimaryCtaButton(
-                    label: 'Serah terima ke penghuni baru',
-                    icon: LucideIcons.arrowLeftRight,
-                    variant: .outlined,
-                    onPressed: () => context.push('/resident/handover'),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Jika rumah berpindah tangan, pengelola kawasan yang akan mengatur ulang akses akun rumah ini untuk penghuni baru.',
+                    style: Theme.of(context).textTheme.labelSmall,
                   ),
                 ],
               ),
@@ -327,6 +379,56 @@ class ResidentProfilePage extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  static T? _maybeWatch<T extends StateStreamableSource<Object?>>(
+    BuildContext context,
+  ) {
+    try {
+      return context.watch<T>();
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+class _StatPill extends StatelessWidget {
+  const _StatPill({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final hc = context.hc;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      decoration: BoxDecoration(
+        color: hc.surface,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: .start,
+        children: [
+          Text(
+            value,
+            maxLines: 1,
+            overflow: .ellipsis,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: hc.primary,
+              fontWeight: .w700,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: .ellipsis,
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        ],
+      ),
     );
   }
 }

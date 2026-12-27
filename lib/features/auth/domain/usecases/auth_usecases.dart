@@ -104,30 +104,6 @@ class UpdateResidentProfileUsecase {
   );
 }
 
-class HandoverHouseUsecase {
-  const HandoverHouseUsecase(this._repository);
-
-  final AuthRepository _repository;
-
-  Future<({UserProfile profile, List<UnitOccupantRecord> history})> call({
-    required UserProfile currentProfile,
-    required String newFullName,
-    required String newResidentType,
-    required String newEmail,
-    required String newPhoneWa,
-    required String handoverNote,
-    String? newPassword,
-  }) => _repository.handoverHouse(
-    currentProfile: currentProfile,
-    newFullName: newFullName,
-    newResidentType: newResidentType,
-    newEmail: newEmail,
-    newPhoneWa: newPhoneWa,
-    handoverNote: handoverNote,
-    newPassword: newPassword,
-  );
-}
-
 class GetUnitOccupantHistoryUsecase {
   const GetUnitOccupantHistoryUsecase(this._repository);
 

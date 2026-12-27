@@ -55,7 +55,7 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CheckSession value)?  checkSession,TResult Function( _LoginSubmitted value)?  loginSubmitted,TResult Function( _PasswordResetRequested value)?  passwordResetRequested,TResult Function( _NewPasswordSubmitted value)?  newPasswordSubmitted,TResult Function( _RecoveryLinkOpened value)?  recoveryLinkOpened,TResult Function( _SignedInLinkOpened value)?  signedInLinkOpened,TResult Function( _LogoutRequested value)?  logoutRequested,TResult Function( _PrivacyUpdated value)?  privacyUpdated,TResult Function( _WhatsappPhoneUpdated value)?  whatsappPhoneUpdated,TResult Function( _ResidentProfileUpdated value)?  residentProfileUpdated,TResult Function( _HouseHandoverSubmitted value)?  houseHandoverSubmitted,TResult Function( _OccupantHistoryRequested value)?  occupantHistoryRequested,TResult Function( _ClearAuthFlows value)?  clearAuthFlows,TResult Function( _ClearFeedback value)?  clearFeedback,TResult Function( _ClearError value)?  clearError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CheckSession value)?  checkSession,TResult Function( _LoginSubmitted value)?  loginSubmitted,TResult Function( _PasswordResetRequested value)?  passwordResetRequested,TResult Function( _NewPasswordSubmitted value)?  newPasswordSubmitted,TResult Function( _RecoveryLinkOpened value)?  recoveryLinkOpened,TResult Function( _SignedInLinkOpened value)?  signedInLinkOpened,TResult Function( _LogoutRequested value)?  logoutRequested,TResult Function( _PrivacyUpdated value)?  privacyUpdated,TResult Function( _WhatsappPhoneUpdated value)?  whatsappPhoneUpdated,TResult Function( _ResidentProfileUpdated value)?  residentProfileUpdated,TResult Function( _OccupantHistoryRequested value)?  occupantHistoryRequested,TResult Function( _ClearAuthFlows value)?  clearAuthFlows,TResult Function( _ClearFeedback value)?  clearFeedback,TResult Function( _ClearError value)?  clearError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _CheckSession() when checkSession != null:
@@ -68,8 +68,7 @@ return signedInLinkOpened(_that);case _LogoutRequested() when logoutRequested !=
 return logoutRequested(_that);case _PrivacyUpdated() when privacyUpdated != null:
 return privacyUpdated(_that);case _WhatsappPhoneUpdated() when whatsappPhoneUpdated != null:
 return whatsappPhoneUpdated(_that);case _ResidentProfileUpdated() when residentProfileUpdated != null:
-return residentProfileUpdated(_that);case _HouseHandoverSubmitted() when houseHandoverSubmitted != null:
-return houseHandoverSubmitted(_that);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
+return residentProfileUpdated(_that);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
 return occupantHistoryRequested(_that);case _ClearAuthFlows() when clearAuthFlows != null:
 return clearAuthFlows(_that);case _ClearFeedback() when clearFeedback != null:
 return clearFeedback(_that);case _ClearError() when clearError != null:
@@ -91,7 +90,7 @@ return clearError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CheckSession value)  checkSession,required TResult Function( _LoginSubmitted value)  loginSubmitted,required TResult Function( _PasswordResetRequested value)  passwordResetRequested,required TResult Function( _NewPasswordSubmitted value)  newPasswordSubmitted,required TResult Function( _RecoveryLinkOpened value)  recoveryLinkOpened,required TResult Function( _SignedInLinkOpened value)  signedInLinkOpened,required TResult Function( _LogoutRequested value)  logoutRequested,required TResult Function( _PrivacyUpdated value)  privacyUpdated,required TResult Function( _WhatsappPhoneUpdated value)  whatsappPhoneUpdated,required TResult Function( _ResidentProfileUpdated value)  residentProfileUpdated,required TResult Function( _HouseHandoverSubmitted value)  houseHandoverSubmitted,required TResult Function( _OccupantHistoryRequested value)  occupantHistoryRequested,required TResult Function( _ClearAuthFlows value)  clearAuthFlows,required TResult Function( _ClearFeedback value)  clearFeedback,required TResult Function( _ClearError value)  clearError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CheckSession value)  checkSession,required TResult Function( _LoginSubmitted value)  loginSubmitted,required TResult Function( _PasswordResetRequested value)  passwordResetRequested,required TResult Function( _NewPasswordSubmitted value)  newPasswordSubmitted,required TResult Function( _RecoveryLinkOpened value)  recoveryLinkOpened,required TResult Function( _SignedInLinkOpened value)  signedInLinkOpened,required TResult Function( _LogoutRequested value)  logoutRequested,required TResult Function( _PrivacyUpdated value)  privacyUpdated,required TResult Function( _WhatsappPhoneUpdated value)  whatsappPhoneUpdated,required TResult Function( _ResidentProfileUpdated value)  residentProfileUpdated,required TResult Function( _OccupantHistoryRequested value)  occupantHistoryRequested,required TResult Function( _ClearAuthFlows value)  clearAuthFlows,required TResult Function( _ClearFeedback value)  clearFeedback,required TResult Function( _ClearError value)  clearError,}){
 final _that = this;
 switch (_that) {
 case _CheckSession():
@@ -104,8 +103,7 @@ return signedInLinkOpened(_that);case _LogoutRequested():
 return logoutRequested(_that);case _PrivacyUpdated():
 return privacyUpdated(_that);case _WhatsappPhoneUpdated():
 return whatsappPhoneUpdated(_that);case _ResidentProfileUpdated():
-return residentProfileUpdated(_that);case _HouseHandoverSubmitted():
-return houseHandoverSubmitted(_that);case _OccupantHistoryRequested():
+return residentProfileUpdated(_that);case _OccupantHistoryRequested():
 return occupantHistoryRequested(_that);case _ClearAuthFlows():
 return clearAuthFlows(_that);case _ClearFeedback():
 return clearFeedback(_that);case _ClearError():
@@ -123,7 +121,7 @@ return clearError(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CheckSession value)?  checkSession,TResult? Function( _LoginSubmitted value)?  loginSubmitted,TResult? Function( _PasswordResetRequested value)?  passwordResetRequested,TResult? Function( _NewPasswordSubmitted value)?  newPasswordSubmitted,TResult? Function( _RecoveryLinkOpened value)?  recoveryLinkOpened,TResult? Function( _SignedInLinkOpened value)?  signedInLinkOpened,TResult? Function( _LogoutRequested value)?  logoutRequested,TResult? Function( _PrivacyUpdated value)?  privacyUpdated,TResult? Function( _WhatsappPhoneUpdated value)?  whatsappPhoneUpdated,TResult? Function( _ResidentProfileUpdated value)?  residentProfileUpdated,TResult? Function( _HouseHandoverSubmitted value)?  houseHandoverSubmitted,TResult? Function( _OccupantHistoryRequested value)?  occupantHistoryRequested,TResult? Function( _ClearAuthFlows value)?  clearAuthFlows,TResult? Function( _ClearFeedback value)?  clearFeedback,TResult? Function( _ClearError value)?  clearError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CheckSession value)?  checkSession,TResult? Function( _LoginSubmitted value)?  loginSubmitted,TResult? Function( _PasswordResetRequested value)?  passwordResetRequested,TResult? Function( _NewPasswordSubmitted value)?  newPasswordSubmitted,TResult? Function( _RecoveryLinkOpened value)?  recoveryLinkOpened,TResult? Function( _SignedInLinkOpened value)?  signedInLinkOpened,TResult? Function( _LogoutRequested value)?  logoutRequested,TResult? Function( _PrivacyUpdated value)?  privacyUpdated,TResult? Function( _WhatsappPhoneUpdated value)?  whatsappPhoneUpdated,TResult? Function( _ResidentProfileUpdated value)?  residentProfileUpdated,TResult? Function( _OccupantHistoryRequested value)?  occupantHistoryRequested,TResult? Function( _ClearAuthFlows value)?  clearAuthFlows,TResult? Function( _ClearFeedback value)?  clearFeedback,TResult? Function( _ClearError value)?  clearError,}){
 final _that = this;
 switch (_that) {
 case _CheckSession() when checkSession != null:
@@ -136,8 +134,7 @@ return signedInLinkOpened(_that);case _LogoutRequested() when logoutRequested !=
 return logoutRequested(_that);case _PrivacyUpdated() when privacyUpdated != null:
 return privacyUpdated(_that);case _WhatsappPhoneUpdated() when whatsappPhoneUpdated != null:
 return whatsappPhoneUpdated(_that);case _ResidentProfileUpdated() when residentProfileUpdated != null:
-return residentProfileUpdated(_that);case _HouseHandoverSubmitted() when houseHandoverSubmitted != null:
-return houseHandoverSubmitted(_that);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
+return residentProfileUpdated(_that);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
 return occupantHistoryRequested(_that);case _ClearAuthFlows() when clearAuthFlows != null:
 return clearAuthFlows(_that);case _ClearFeedback() when clearFeedback != null:
 return clearFeedback(_that);case _ClearError() when clearError != null:
@@ -158,7 +155,7 @@ return clearError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  checkSession,TResult Function( String identifier,  String password)?  loginSubmitted,TResult Function( String email)?  passwordResetRequested,TResult Function( String newPassword)?  newPasswordSubmitted,TResult Function()?  recoveryLinkOpened,TResult Function()?  signedInLinkOpened,TResult Function()?  logoutRequested,TResult Function( bool consentSensor,  bool consentDeveloperTech,  bool consentWa)?  privacyUpdated,TResult Function( String phoneWa)?  whatsappPhoneUpdated,TResult Function( String fullName,  String residentType,  String residentEmail,  String phoneWa,  bool isInitialOnboarding)?  residentProfileUpdated,TResult Function( String newFullName,  String newResidentType,  String newEmail,  String newPhoneWa,  String handoverNote,  String? newPassword)?  houseHandoverSubmitted,TResult Function()?  occupantHistoryRequested,TResult Function()?  clearAuthFlows,TResult Function()?  clearFeedback,TResult Function()?  clearError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  checkSession,TResult Function( String identifier,  String password)?  loginSubmitted,TResult Function( String email)?  passwordResetRequested,TResult Function( String newPassword)?  newPasswordSubmitted,TResult Function()?  recoveryLinkOpened,TResult Function()?  signedInLinkOpened,TResult Function()?  logoutRequested,TResult Function( bool consentSensor,  bool consentDeveloperTech,  bool consentWa)?  privacyUpdated,TResult Function( String phoneWa)?  whatsappPhoneUpdated,TResult Function( String fullName,  String residentType,  String residentEmail,  String phoneWa,  bool isInitialOnboarding)?  residentProfileUpdated,TResult Function()?  occupantHistoryRequested,TResult Function()?  clearAuthFlows,TResult Function()?  clearFeedback,TResult Function()?  clearError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CheckSession() when checkSession != null:
 return checkSession();case _LoginSubmitted() when loginSubmitted != null:
@@ -170,8 +167,7 @@ return signedInLinkOpened();case _LogoutRequested() when logoutRequested != null
 return logoutRequested();case _PrivacyUpdated() when privacyUpdated != null:
 return privacyUpdated(_that.consentSensor,_that.consentDeveloperTech,_that.consentWa);case _WhatsappPhoneUpdated() when whatsappPhoneUpdated != null:
 return whatsappPhoneUpdated(_that.phoneWa);case _ResidentProfileUpdated() when residentProfileUpdated != null:
-return residentProfileUpdated(_that.fullName,_that.residentType,_that.residentEmail,_that.phoneWa,_that.isInitialOnboarding);case _HouseHandoverSubmitted() when houseHandoverSubmitted != null:
-return houseHandoverSubmitted(_that.newFullName,_that.newResidentType,_that.newEmail,_that.newPhoneWa,_that.handoverNote,_that.newPassword);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
+return residentProfileUpdated(_that.fullName,_that.residentType,_that.residentEmail,_that.phoneWa,_that.isInitialOnboarding);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
 return occupantHistoryRequested();case _ClearAuthFlows() when clearAuthFlows != null:
 return clearAuthFlows();case _ClearFeedback() when clearFeedback != null:
 return clearFeedback();case _ClearError() when clearError != null:
@@ -193,7 +189,7 @@ return clearError();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  checkSession,required TResult Function( String identifier,  String password)  loginSubmitted,required TResult Function( String email)  passwordResetRequested,required TResult Function( String newPassword)  newPasswordSubmitted,required TResult Function()  recoveryLinkOpened,required TResult Function()  signedInLinkOpened,required TResult Function()  logoutRequested,required TResult Function( bool consentSensor,  bool consentDeveloperTech,  bool consentWa)  privacyUpdated,required TResult Function( String phoneWa)  whatsappPhoneUpdated,required TResult Function( String fullName,  String residentType,  String residentEmail,  String phoneWa,  bool isInitialOnboarding)  residentProfileUpdated,required TResult Function( String newFullName,  String newResidentType,  String newEmail,  String newPhoneWa,  String handoverNote,  String? newPassword)  houseHandoverSubmitted,required TResult Function()  occupantHistoryRequested,required TResult Function()  clearAuthFlows,required TResult Function()  clearFeedback,required TResult Function()  clearError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  checkSession,required TResult Function( String identifier,  String password)  loginSubmitted,required TResult Function( String email)  passwordResetRequested,required TResult Function( String newPassword)  newPasswordSubmitted,required TResult Function()  recoveryLinkOpened,required TResult Function()  signedInLinkOpened,required TResult Function()  logoutRequested,required TResult Function( bool consentSensor,  bool consentDeveloperTech,  bool consentWa)  privacyUpdated,required TResult Function( String phoneWa)  whatsappPhoneUpdated,required TResult Function( String fullName,  String residentType,  String residentEmail,  String phoneWa,  bool isInitialOnboarding)  residentProfileUpdated,required TResult Function()  occupantHistoryRequested,required TResult Function()  clearAuthFlows,required TResult Function()  clearFeedback,required TResult Function()  clearError,}) {final _that = this;
 switch (_that) {
 case _CheckSession():
 return checkSession();case _LoginSubmitted():
@@ -205,8 +201,7 @@ return signedInLinkOpened();case _LogoutRequested():
 return logoutRequested();case _PrivacyUpdated():
 return privacyUpdated(_that.consentSensor,_that.consentDeveloperTech,_that.consentWa);case _WhatsappPhoneUpdated():
 return whatsappPhoneUpdated(_that.phoneWa);case _ResidentProfileUpdated():
-return residentProfileUpdated(_that.fullName,_that.residentType,_that.residentEmail,_that.phoneWa,_that.isInitialOnboarding);case _HouseHandoverSubmitted():
-return houseHandoverSubmitted(_that.newFullName,_that.newResidentType,_that.newEmail,_that.newPhoneWa,_that.handoverNote,_that.newPassword);case _OccupantHistoryRequested():
+return residentProfileUpdated(_that.fullName,_that.residentType,_that.residentEmail,_that.phoneWa,_that.isInitialOnboarding);case _OccupantHistoryRequested():
 return occupantHistoryRequested();case _ClearAuthFlows():
 return clearAuthFlows();case _ClearFeedback():
 return clearFeedback();case _ClearError():
@@ -224,7 +219,7 @@ return clearError();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  checkSession,TResult? Function( String identifier,  String password)?  loginSubmitted,TResult? Function( String email)?  passwordResetRequested,TResult? Function( String newPassword)?  newPasswordSubmitted,TResult? Function()?  recoveryLinkOpened,TResult? Function()?  signedInLinkOpened,TResult? Function()?  logoutRequested,TResult? Function( bool consentSensor,  bool consentDeveloperTech,  bool consentWa)?  privacyUpdated,TResult? Function( String phoneWa)?  whatsappPhoneUpdated,TResult? Function( String fullName,  String residentType,  String residentEmail,  String phoneWa,  bool isInitialOnboarding)?  residentProfileUpdated,TResult? Function( String newFullName,  String newResidentType,  String newEmail,  String newPhoneWa,  String handoverNote,  String? newPassword)?  houseHandoverSubmitted,TResult? Function()?  occupantHistoryRequested,TResult? Function()?  clearAuthFlows,TResult? Function()?  clearFeedback,TResult? Function()?  clearError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  checkSession,TResult? Function( String identifier,  String password)?  loginSubmitted,TResult? Function( String email)?  passwordResetRequested,TResult? Function( String newPassword)?  newPasswordSubmitted,TResult? Function()?  recoveryLinkOpened,TResult? Function()?  signedInLinkOpened,TResult? Function()?  logoutRequested,TResult? Function( bool consentSensor,  bool consentDeveloperTech,  bool consentWa)?  privacyUpdated,TResult? Function( String phoneWa)?  whatsappPhoneUpdated,TResult? Function( String fullName,  String residentType,  String residentEmail,  String phoneWa,  bool isInitialOnboarding)?  residentProfileUpdated,TResult? Function()?  occupantHistoryRequested,TResult? Function()?  clearAuthFlows,TResult? Function()?  clearFeedback,TResult? Function()?  clearError,}) {final _that = this;
 switch (_that) {
 case _CheckSession() when checkSession != null:
 return checkSession();case _LoginSubmitted() when loginSubmitted != null:
@@ -236,8 +231,7 @@ return signedInLinkOpened();case _LogoutRequested() when logoutRequested != null
 return logoutRequested();case _PrivacyUpdated() when privacyUpdated != null:
 return privacyUpdated(_that.consentSensor,_that.consentDeveloperTech,_that.consentWa);case _WhatsappPhoneUpdated() when whatsappPhoneUpdated != null:
 return whatsappPhoneUpdated(_that.phoneWa);case _ResidentProfileUpdated() when residentProfileUpdated != null:
-return residentProfileUpdated(_that.fullName,_that.residentType,_that.residentEmail,_that.phoneWa,_that.isInitialOnboarding);case _HouseHandoverSubmitted() when houseHandoverSubmitted != null:
-return houseHandoverSubmitted(_that.newFullName,_that.newResidentType,_that.newEmail,_that.newPhoneWa,_that.handoverNote,_that.newPassword);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
+return residentProfileUpdated(_that.fullName,_that.residentType,_that.residentEmail,_that.phoneWa,_that.isInitialOnboarding);case _OccupantHistoryRequested() when occupantHistoryRequested != null:
 return occupantHistoryRequested();case _ClearAuthFlows() when clearAuthFlows != null:
 return clearAuthFlows();case _ClearFeedback() when clearFeedback != null:
 return clearFeedback();case _ClearError() when clearError != null:
@@ -790,82 +784,6 @@ as bool,
 /// @nodoc
 
 
-class _HouseHandoverSubmitted implements AuthEvent {
-  const _HouseHandoverSubmitted({required this.newFullName, required this.newResidentType, required this.newEmail, required this.newPhoneWa, required this.handoverNote, this.newPassword});
-  
-
- final  String newFullName;
- final  String newResidentType;
- final  String newEmail;
- final  String newPhoneWa;
- final  String handoverNote;
- final  String? newPassword;
-
-/// Create a copy of AuthEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$HouseHandoverSubmittedCopyWith<_HouseHandoverSubmitted> get copyWith => __$HouseHandoverSubmittedCopyWithImpl<_HouseHandoverSubmitted>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HouseHandoverSubmitted&&(identical(other.newFullName, newFullName) || other.newFullName == newFullName)&&(identical(other.newResidentType, newResidentType) || other.newResidentType == newResidentType)&&(identical(other.newEmail, newEmail) || other.newEmail == newEmail)&&(identical(other.newPhoneWa, newPhoneWa) || other.newPhoneWa == newPhoneWa)&&(identical(other.handoverNote, handoverNote) || other.handoverNote == handoverNote)&&(identical(other.newPassword, newPassword) || other.newPassword == newPassword));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,newFullName,newResidentType,newEmail,newPhoneWa,handoverNote,newPassword);
-
-@override
-String toString() {
-  return 'AuthEvent.houseHandoverSubmitted(newFullName: $newFullName, newResidentType: $newResidentType, newEmail: $newEmail, newPhoneWa: $newPhoneWa, handoverNote: $handoverNote, newPassword: $newPassword)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$HouseHandoverSubmittedCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
-  factory _$HouseHandoverSubmittedCopyWith(_HouseHandoverSubmitted value, $Res Function(_HouseHandoverSubmitted) _then) = __$HouseHandoverSubmittedCopyWithImpl;
-@useResult
-$Res call({
- String newFullName, String newResidentType, String newEmail, String newPhoneWa, String handoverNote, String? newPassword
-});
-
-
-
-
-}
-/// @nodoc
-class __$HouseHandoverSubmittedCopyWithImpl<$Res>
-    implements _$HouseHandoverSubmittedCopyWith<$Res> {
-  __$HouseHandoverSubmittedCopyWithImpl(this._self, this._then);
-
-  final _HouseHandoverSubmitted _self;
-  final $Res Function(_HouseHandoverSubmitted) _then;
-
-/// Create a copy of AuthEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? newFullName = null,Object? newResidentType = null,Object? newEmail = null,Object? newPhoneWa = null,Object? handoverNote = null,Object? newPassword = freezed,}) {
-  return _then(_HouseHandoverSubmitted(
-newFullName: null == newFullName ? _self.newFullName : newFullName // ignore: cast_nullable_to_non_nullable
-as String,newResidentType: null == newResidentType ? _self.newResidentType : newResidentType // ignore: cast_nullable_to_non_nullable
-as String,newEmail: null == newEmail ? _self.newEmail : newEmail // ignore: cast_nullable_to_non_nullable
-as String,newPhoneWa: null == newPhoneWa ? _self.newPhoneWa : newPhoneWa // ignore: cast_nullable_to_non_nullable
-as String,handoverNote: null == handoverNote ? _self.handoverNote : handoverNote // ignore: cast_nullable_to_non_nullable
-as String,newPassword: freezed == newPassword ? _self.newPassword : newPassword // ignore: cast_nullable_to_non_nullable
-as String?,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
 class _OccupantHistoryRequested implements AuthEvent {
   const _OccupantHistoryRequested();
   
@@ -994,7 +912,7 @@ String toString() {
 /// @nodoc
 mixin _$AuthState {
 
- AuthStatus get status; UserProfile? get profile; List<UnitOccupantRecord> get occupantHistory; String? get errorMessage; String? get feedbackMessage; String? get passwordResetEmailSent; bool get isPasswordRecovery; int get lockRemainingSeconds; bool get isUpdatingPrivacy; bool get isUpdatingPhone; bool get isUpdatingProfile; bool get isLoadingHistory; bool get isAuthActionLoading; bool get handoverSuccess;
+ AuthStatus get status; UserProfile? get profile; List<UnitOccupantRecord> get occupantHistory; String? get errorMessage; String? get feedbackMessage; String? get passwordResetEmailSent; bool get isPasswordRecovery; int get lockRemainingSeconds; bool get isUpdatingPrivacy; bool get isUpdatingPhone; bool get isUpdatingProfile; bool get isLoadingHistory; bool get isAuthActionLoading;
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1005,16 +923,16 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.status, status) || other.status == status)&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other.occupantHistory, occupantHistory)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.feedbackMessage, feedbackMessage) || other.feedbackMessage == feedbackMessage)&&(identical(other.passwordResetEmailSent, passwordResetEmailSent) || other.passwordResetEmailSent == passwordResetEmailSent)&&(identical(other.isPasswordRecovery, isPasswordRecovery) || other.isPasswordRecovery == isPasswordRecovery)&&(identical(other.lockRemainingSeconds, lockRemainingSeconds) || other.lockRemainingSeconds == lockRemainingSeconds)&&(identical(other.isUpdatingPrivacy, isUpdatingPrivacy) || other.isUpdatingPrivacy == isUpdatingPrivacy)&&(identical(other.isUpdatingPhone, isUpdatingPhone) || other.isUpdatingPhone == isUpdatingPhone)&&(identical(other.isUpdatingProfile, isUpdatingProfile) || other.isUpdatingProfile == isUpdatingProfile)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.isAuthActionLoading, isAuthActionLoading) || other.isAuthActionLoading == isAuthActionLoading)&&(identical(other.handoverSuccess, handoverSuccess) || other.handoverSuccess == handoverSuccess));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.status, status) || other.status == status)&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other.occupantHistory, occupantHistory)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.feedbackMessage, feedbackMessage) || other.feedbackMessage == feedbackMessage)&&(identical(other.passwordResetEmailSent, passwordResetEmailSent) || other.passwordResetEmailSent == passwordResetEmailSent)&&(identical(other.isPasswordRecovery, isPasswordRecovery) || other.isPasswordRecovery == isPasswordRecovery)&&(identical(other.lockRemainingSeconds, lockRemainingSeconds) || other.lockRemainingSeconds == lockRemainingSeconds)&&(identical(other.isUpdatingPrivacy, isUpdatingPrivacy) || other.isUpdatingPrivacy == isUpdatingPrivacy)&&(identical(other.isUpdatingPhone, isUpdatingPhone) || other.isUpdatingPhone == isUpdatingPhone)&&(identical(other.isUpdatingProfile, isUpdatingProfile) || other.isUpdatingProfile == isUpdatingProfile)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.isAuthActionLoading, isAuthActionLoading) || other.isAuthActionLoading == isAuthActionLoading));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,profile,const DeepCollectionEquality().hash(occupantHistory),errorMessage,feedbackMessage,passwordResetEmailSent,isPasswordRecovery,lockRemainingSeconds,isUpdatingPrivacy,isUpdatingPhone,isUpdatingProfile,isLoadingHistory,isAuthActionLoading,handoverSuccess);
+int get hashCode => Object.hash(runtimeType,status,profile,const DeepCollectionEquality().hash(occupantHistory),errorMessage,feedbackMessage,passwordResetEmailSent,isPasswordRecovery,lockRemainingSeconds,isUpdatingPrivacy,isUpdatingPhone,isUpdatingProfile,isLoadingHistory,isAuthActionLoading);
 
 @override
 String toString() {
-  return 'AuthState(status: $status, profile: $profile, occupantHistory: $occupantHistory, errorMessage: $errorMessage, feedbackMessage: $feedbackMessage, passwordResetEmailSent: $passwordResetEmailSent, isPasswordRecovery: $isPasswordRecovery, lockRemainingSeconds: $lockRemainingSeconds, isUpdatingPrivacy: $isUpdatingPrivacy, isUpdatingPhone: $isUpdatingPhone, isUpdatingProfile: $isUpdatingProfile, isLoadingHistory: $isLoadingHistory, isAuthActionLoading: $isAuthActionLoading, handoverSuccess: $handoverSuccess)';
+  return 'AuthState(status: $status, profile: $profile, occupantHistory: $occupantHistory, errorMessage: $errorMessage, feedbackMessage: $feedbackMessage, passwordResetEmailSent: $passwordResetEmailSent, isPasswordRecovery: $isPasswordRecovery, lockRemainingSeconds: $lockRemainingSeconds, isUpdatingPrivacy: $isUpdatingPrivacy, isUpdatingPhone: $isUpdatingPhone, isUpdatingProfile: $isUpdatingProfile, isLoadingHistory: $isLoadingHistory, isAuthActionLoading: $isAuthActionLoading)';
 }
 
 
@@ -1025,7 +943,7 @@ abstract mixin class $AuthStateCopyWith<$Res>  {
   factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) _then) = _$AuthStateCopyWithImpl;
 @useResult
 $Res call({
- AuthStatus status, UserProfile? profile, List<UnitOccupantRecord> occupantHistory, String? errorMessage, String? feedbackMessage, String? passwordResetEmailSent, bool isPasswordRecovery, int lockRemainingSeconds, bool isUpdatingPrivacy, bool isUpdatingPhone, bool isUpdatingProfile, bool isLoadingHistory, bool isAuthActionLoading, bool handoverSuccess
+ AuthStatus status, UserProfile? profile, List<UnitOccupantRecord> occupantHistory, String? errorMessage, String? feedbackMessage, String? passwordResetEmailSent, bool isPasswordRecovery, int lockRemainingSeconds, bool isUpdatingPrivacy, bool isUpdatingPhone, bool isUpdatingProfile, bool isLoadingHistory, bool isAuthActionLoading
 });
 
 
@@ -1042,7 +960,7 @@ class _$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? profile = freezed,Object? occupantHistory = null,Object? errorMessage = freezed,Object? feedbackMessage = freezed,Object? passwordResetEmailSent = freezed,Object? isPasswordRecovery = null,Object? lockRemainingSeconds = null,Object? isUpdatingPrivacy = null,Object? isUpdatingPhone = null,Object? isUpdatingProfile = null,Object? isLoadingHistory = null,Object? isAuthActionLoading = null,Object? handoverSuccess = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? profile = freezed,Object? occupantHistory = null,Object? errorMessage = freezed,Object? feedbackMessage = freezed,Object? passwordResetEmailSent = freezed,Object? isPasswordRecovery = null,Object? lockRemainingSeconds = null,Object? isUpdatingPrivacy = null,Object? isUpdatingPhone = null,Object? isUpdatingProfile = null,Object? isLoadingHistory = null,Object? isAuthActionLoading = null,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AuthStatus,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
@@ -1057,7 +975,6 @@ as bool,isUpdatingPhone: null == isUpdatingPhone ? _self.isUpdatingPhone : isUpd
 as bool,isUpdatingProfile: null == isUpdatingProfile ? _self.isUpdatingProfile : isUpdatingProfile // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingHistory: null == isLoadingHistory ? _self.isLoadingHistory : isLoadingHistory // ignore: cast_nullable_to_non_nullable
 as bool,isAuthActionLoading: null == isAuthActionLoading ? _self.isAuthActionLoading : isAuthActionLoading // ignore: cast_nullable_to_non_nullable
-as bool,handoverSuccess: null == handoverSuccess ? _self.handoverSuccess : handoverSuccess // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -1143,10 +1060,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthStatus status,  UserProfile? profile,  List<UnitOccupantRecord> occupantHistory,  String? errorMessage,  String? feedbackMessage,  String? passwordResetEmailSent,  bool isPasswordRecovery,  int lockRemainingSeconds,  bool isUpdatingPrivacy,  bool isUpdatingPhone,  bool isUpdatingProfile,  bool isLoadingHistory,  bool isAuthActionLoading,  bool handoverSuccess)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthStatus status,  UserProfile? profile,  List<UnitOccupantRecord> occupantHistory,  String? errorMessage,  String? feedbackMessage,  String? passwordResetEmailSent,  bool isPasswordRecovery,  int lockRemainingSeconds,  bool isUpdatingPrivacy,  bool isUpdatingPhone,  bool isUpdatingProfile,  bool isLoadingHistory,  bool isAuthActionLoading)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMessage,_that.feedbackMessage,_that.passwordResetEmailSent,_that.isPasswordRecovery,_that.lockRemainingSeconds,_that.isUpdatingPrivacy,_that.isUpdatingPhone,_that.isUpdatingProfile,_that.isLoadingHistory,_that.isAuthActionLoading,_that.handoverSuccess);case _:
+return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMessage,_that.feedbackMessage,_that.passwordResetEmailSent,_that.isPasswordRecovery,_that.lockRemainingSeconds,_that.isUpdatingPrivacy,_that.isUpdatingPhone,_that.isUpdatingProfile,_that.isLoadingHistory,_that.isAuthActionLoading);case _:
   return orElse();
 
 }
@@ -1164,10 +1081,10 @@ return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMess
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthStatus status,  UserProfile? profile,  List<UnitOccupantRecord> occupantHistory,  String? errorMessage,  String? feedbackMessage,  String? passwordResetEmailSent,  bool isPasswordRecovery,  int lockRemainingSeconds,  bool isUpdatingPrivacy,  bool isUpdatingPhone,  bool isUpdatingProfile,  bool isLoadingHistory,  bool isAuthActionLoading,  bool handoverSuccess)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthStatus status,  UserProfile? profile,  List<UnitOccupantRecord> occupantHistory,  String? errorMessage,  String? feedbackMessage,  String? passwordResetEmailSent,  bool isPasswordRecovery,  int lockRemainingSeconds,  bool isUpdatingPrivacy,  bool isUpdatingPhone,  bool isUpdatingProfile,  bool isLoadingHistory,  bool isAuthActionLoading)  $default,) {final _that = this;
 switch (_that) {
 case _AuthState():
-return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMessage,_that.feedbackMessage,_that.passwordResetEmailSent,_that.isPasswordRecovery,_that.lockRemainingSeconds,_that.isUpdatingPrivacy,_that.isUpdatingPhone,_that.isUpdatingProfile,_that.isLoadingHistory,_that.isAuthActionLoading,_that.handoverSuccess);case _:
+return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMessage,_that.feedbackMessage,_that.passwordResetEmailSent,_that.isPasswordRecovery,_that.lockRemainingSeconds,_that.isUpdatingPrivacy,_that.isUpdatingPhone,_that.isUpdatingProfile,_that.isLoadingHistory,_that.isAuthActionLoading);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1184,10 +1101,10 @@ return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMess
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthStatus status,  UserProfile? profile,  List<UnitOccupantRecord> occupantHistory,  String? errorMessage,  String? feedbackMessage,  String? passwordResetEmailSent,  bool isPasswordRecovery,  int lockRemainingSeconds,  bool isUpdatingPrivacy,  bool isUpdatingPhone,  bool isUpdatingProfile,  bool isLoadingHistory,  bool isAuthActionLoading,  bool handoverSuccess)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthStatus status,  UserProfile? profile,  List<UnitOccupantRecord> occupantHistory,  String? errorMessage,  String? feedbackMessage,  String? passwordResetEmailSent,  bool isPasswordRecovery,  int lockRemainingSeconds,  bool isUpdatingPrivacy,  bool isUpdatingPhone,  bool isUpdatingProfile,  bool isLoadingHistory,  bool isAuthActionLoading)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMessage,_that.feedbackMessage,_that.passwordResetEmailSent,_that.isPasswordRecovery,_that.lockRemainingSeconds,_that.isUpdatingPrivacy,_that.isUpdatingPhone,_that.isUpdatingProfile,_that.isLoadingHistory,_that.isAuthActionLoading,_that.handoverSuccess);case _:
+return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMessage,_that.feedbackMessage,_that.passwordResetEmailSent,_that.isPasswordRecovery,_that.lockRemainingSeconds,_that.isUpdatingPrivacy,_that.isUpdatingPhone,_that.isUpdatingProfile,_that.isLoadingHistory,_that.isAuthActionLoading);case _:
   return null;
 
 }
@@ -1199,7 +1116,7 @@ return $default(_that.status,_that.profile,_that.occupantHistory,_that.errorMess
 
 
 class _AuthState implements AuthState {
-  const _AuthState({this.status = AuthStatus.initial, this.profile, final  List<UnitOccupantRecord> occupantHistory = const <UnitOccupantRecord>[], this.errorMessage, this.feedbackMessage, this.passwordResetEmailSent, this.isPasswordRecovery = false, this.lockRemainingSeconds = 0, this.isUpdatingPrivacy = false, this.isUpdatingPhone = false, this.isUpdatingProfile = false, this.isLoadingHistory = false, this.isAuthActionLoading = false, this.handoverSuccess = false}): _occupantHistory = occupantHistory;
+  const _AuthState({this.status = AuthStatus.initial, this.profile, final  List<UnitOccupantRecord> occupantHistory = const <UnitOccupantRecord>[], this.errorMessage, this.feedbackMessage, this.passwordResetEmailSent, this.isPasswordRecovery = false, this.lockRemainingSeconds = 0, this.isUpdatingPrivacy = false, this.isUpdatingPhone = false, this.isUpdatingProfile = false, this.isLoadingHistory = false, this.isAuthActionLoading = false}): _occupantHistory = occupantHistory;
   
 
 @override@JsonKey() final  AuthStatus status;
@@ -1221,7 +1138,6 @@ class _AuthState implements AuthState {
 @override@JsonKey() final  bool isUpdatingProfile;
 @override@JsonKey() final  bool isLoadingHistory;
 @override@JsonKey() final  bool isAuthActionLoading;
-@override@JsonKey() final  bool handoverSuccess;
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
@@ -1233,16 +1149,16 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.status, status) || other.status == status)&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other._occupantHistory, _occupantHistory)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.feedbackMessage, feedbackMessage) || other.feedbackMessage == feedbackMessage)&&(identical(other.passwordResetEmailSent, passwordResetEmailSent) || other.passwordResetEmailSent == passwordResetEmailSent)&&(identical(other.isPasswordRecovery, isPasswordRecovery) || other.isPasswordRecovery == isPasswordRecovery)&&(identical(other.lockRemainingSeconds, lockRemainingSeconds) || other.lockRemainingSeconds == lockRemainingSeconds)&&(identical(other.isUpdatingPrivacy, isUpdatingPrivacy) || other.isUpdatingPrivacy == isUpdatingPrivacy)&&(identical(other.isUpdatingPhone, isUpdatingPhone) || other.isUpdatingPhone == isUpdatingPhone)&&(identical(other.isUpdatingProfile, isUpdatingProfile) || other.isUpdatingProfile == isUpdatingProfile)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.isAuthActionLoading, isAuthActionLoading) || other.isAuthActionLoading == isAuthActionLoading)&&(identical(other.handoverSuccess, handoverSuccess) || other.handoverSuccess == handoverSuccess));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.status, status) || other.status == status)&&(identical(other.profile, profile) || other.profile == profile)&&const DeepCollectionEquality().equals(other._occupantHistory, _occupantHistory)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.feedbackMessage, feedbackMessage) || other.feedbackMessage == feedbackMessage)&&(identical(other.passwordResetEmailSent, passwordResetEmailSent) || other.passwordResetEmailSent == passwordResetEmailSent)&&(identical(other.isPasswordRecovery, isPasswordRecovery) || other.isPasswordRecovery == isPasswordRecovery)&&(identical(other.lockRemainingSeconds, lockRemainingSeconds) || other.lockRemainingSeconds == lockRemainingSeconds)&&(identical(other.isUpdatingPrivacy, isUpdatingPrivacy) || other.isUpdatingPrivacy == isUpdatingPrivacy)&&(identical(other.isUpdatingPhone, isUpdatingPhone) || other.isUpdatingPhone == isUpdatingPhone)&&(identical(other.isUpdatingProfile, isUpdatingProfile) || other.isUpdatingProfile == isUpdatingProfile)&&(identical(other.isLoadingHistory, isLoadingHistory) || other.isLoadingHistory == isLoadingHistory)&&(identical(other.isAuthActionLoading, isAuthActionLoading) || other.isAuthActionLoading == isAuthActionLoading));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,profile,const DeepCollectionEquality().hash(_occupantHistory),errorMessage,feedbackMessage,passwordResetEmailSent,isPasswordRecovery,lockRemainingSeconds,isUpdatingPrivacy,isUpdatingPhone,isUpdatingProfile,isLoadingHistory,isAuthActionLoading,handoverSuccess);
+int get hashCode => Object.hash(runtimeType,status,profile,const DeepCollectionEquality().hash(_occupantHistory),errorMessage,feedbackMessage,passwordResetEmailSent,isPasswordRecovery,lockRemainingSeconds,isUpdatingPrivacy,isUpdatingPhone,isUpdatingProfile,isLoadingHistory,isAuthActionLoading);
 
 @override
 String toString() {
-  return 'AuthState(status: $status, profile: $profile, occupantHistory: $occupantHistory, errorMessage: $errorMessage, feedbackMessage: $feedbackMessage, passwordResetEmailSent: $passwordResetEmailSent, isPasswordRecovery: $isPasswordRecovery, lockRemainingSeconds: $lockRemainingSeconds, isUpdatingPrivacy: $isUpdatingPrivacy, isUpdatingPhone: $isUpdatingPhone, isUpdatingProfile: $isUpdatingProfile, isLoadingHistory: $isLoadingHistory, isAuthActionLoading: $isAuthActionLoading, handoverSuccess: $handoverSuccess)';
+  return 'AuthState(status: $status, profile: $profile, occupantHistory: $occupantHistory, errorMessage: $errorMessage, feedbackMessage: $feedbackMessage, passwordResetEmailSent: $passwordResetEmailSent, isPasswordRecovery: $isPasswordRecovery, lockRemainingSeconds: $lockRemainingSeconds, isUpdatingPrivacy: $isUpdatingPrivacy, isUpdatingPhone: $isUpdatingPhone, isUpdatingProfile: $isUpdatingProfile, isLoadingHistory: $isLoadingHistory, isAuthActionLoading: $isAuthActionLoading)';
 }
 
 
@@ -1253,7 +1169,7 @@ abstract mixin class _$AuthStateCopyWith<$Res> implements $AuthStateCopyWith<$Re
   factory _$AuthStateCopyWith(_AuthState value, $Res Function(_AuthState) _then) = __$AuthStateCopyWithImpl;
 @override @useResult
 $Res call({
- AuthStatus status, UserProfile? profile, List<UnitOccupantRecord> occupantHistory, String? errorMessage, String? feedbackMessage, String? passwordResetEmailSent, bool isPasswordRecovery, int lockRemainingSeconds, bool isUpdatingPrivacy, bool isUpdatingPhone, bool isUpdatingProfile, bool isLoadingHistory, bool isAuthActionLoading, bool handoverSuccess
+ AuthStatus status, UserProfile? profile, List<UnitOccupantRecord> occupantHistory, String? errorMessage, String? feedbackMessage, String? passwordResetEmailSent, bool isPasswordRecovery, int lockRemainingSeconds, bool isUpdatingPrivacy, bool isUpdatingPhone, bool isUpdatingProfile, bool isLoadingHistory, bool isAuthActionLoading
 });
 
 
@@ -1270,7 +1186,7 @@ class __$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? profile = freezed,Object? occupantHistory = null,Object? errorMessage = freezed,Object? feedbackMessage = freezed,Object? passwordResetEmailSent = freezed,Object? isPasswordRecovery = null,Object? lockRemainingSeconds = null,Object? isUpdatingPrivacy = null,Object? isUpdatingPhone = null,Object? isUpdatingProfile = null,Object? isLoadingHistory = null,Object? isAuthActionLoading = null,Object? handoverSuccess = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? profile = freezed,Object? occupantHistory = null,Object? errorMessage = freezed,Object? feedbackMessage = freezed,Object? passwordResetEmailSent = freezed,Object? isPasswordRecovery = null,Object? lockRemainingSeconds = null,Object? isUpdatingPrivacy = null,Object? isUpdatingPhone = null,Object? isUpdatingProfile = null,Object? isLoadingHistory = null,Object? isAuthActionLoading = null,}) {
   return _then(_AuthState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AuthStatus,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
@@ -1285,7 +1201,6 @@ as bool,isUpdatingPhone: null == isUpdatingPhone ? _self.isUpdatingPhone : isUpd
 as bool,isUpdatingProfile: null == isUpdatingProfile ? _self.isUpdatingProfile : isUpdatingProfile // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingHistory: null == isLoadingHistory ? _self.isLoadingHistory : isLoadingHistory // ignore: cast_nullable_to_non_nullable
 as bool,isAuthActionLoading: null == isAuthActionLoading ? _self.isAuthActionLoading : isAuthActionLoading // ignore: cast_nullable_to_non_nullable
-as bool,handoverSuccess: null == handoverSuccess ? _self.handoverSuccess : handoverSuccess // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

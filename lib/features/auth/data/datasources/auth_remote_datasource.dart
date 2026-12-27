@@ -36,16 +36,6 @@ abstract class AuthRemoteDataSource {
     required String phoneWa,
     required bool isInitialOnboarding,
   });
-  Future<({UserProfileModel profile, List<UnitOccupantRecordModel> history})>
-  handoverHouse({
-    required UserProfileModel currentProfile,
-    required String newFullName,
-    required String newResidentType,
-    required String newEmail,
-    required String newPhoneWa,
-    required String handoverNote,
-    String? newPassword,
-  });
   Future<List<UnitOccupantRecordModel>> getUnitOccupantHistory({
     required UserProfileModel currentProfile,
   });
@@ -368,7 +358,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           .select()
           .single();
     } on PostgrestException {
-      // Fallback gracefully if extended SQL columns are not migrated yet
       updatedRow = await _client
           .from('profiles')
           .update({
@@ -422,102 +411,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<({UserProfileModel profile, List<UnitOccupantRecordModel> history})>
-  handoverHouse({
-    required UserProfileModel currentProfile,
-    required String newFullName,
-    required String newResidentType,
-    required String newEmail,
-    required String newPhoneWa,
-    required String handoverNote,
-    String? newPassword,
-  }) async {
-    _ensureConfigured();
-    final now = DateTime.now().toUtc();
-    final cleanName = newFullName.trim();
-    final cleanEmail = newEmail.trim().toLowerCase();
-    final cleanNote = handoverNote.trim().isEmpty
-        ? 'Serah terima rumah'
-        : handoverNote.trim();
-    final unitCode = currentProfile.unitCode ?? '';
-
-    // 1. Update password first if requested so security takes effect immediately
-    if (newPassword != null && newPassword.trim().isNotEmpty) {
-      await updatePassword(newPassword.trim());
-    }
-
-    // 2. Archive previous occupant & append new occupant in unit_occupant_history
-    if (unitCode.isNotEmpty) {
-      await _recordHandoverHistory(
-        currentProfile: currentProfile,
-        unitCode: unitCode,
-        newFullName: cleanName,
-        newResidentType: newResidentType,
-        newEmail: cleanEmail,
-        newPhoneWa: newPhoneWa,
-        handoverNote: cleanNote,
-        now: now,
-      );
-    }
-
-    // 3. Update active profile on the permanent house account
-    Map<String, dynamic> updatedRow;
-    try {
-      updatedRow = await _client
-          .from('profiles')
-          .update({
-            'full_name': cleanName,
-            'phone_wa': newPhoneWa,
-            'resident_email': cleanEmail,
-            'resident_type': newResidentType,
-            'is_resident_profile_complete': true,
-            'moved_in_at': now.toIso8601String(),
-            'updated_at': now.toIso8601String(),
-          })
-          .eq('id', currentProfile.id)
-          .select()
-          .single();
-    } on PostgrestException {
-      updatedRow = await _client
-          .from('profiles')
-          .update({
-            'full_name': cleanName,
-            'phone_wa': newPhoneWa,
-            'updated_at': now.toIso8601String(),
-          })
-          .eq('id', currentProfile.id)
-          .select()
-          .single();
-    }
-
-    await _saveLocalMeta(
-      userId: currentProfile.id,
-      residentEmail: cleanEmail,
-      residentType: newResidentType,
-      isComplete: true,
-      movedInAt: now,
-    );
-
-    await _writeAudit(
-      estateId: currentProfile.estateId,
-      actorId: currentProfile.id,
-      actorLabel: '$cleanName (penghuni)',
-      action:
-          'Serah terima Blok $unitCode dari ${currentProfile.fullName} ke $cleanName ($cleanNote)',
-    );
-
-    final updatedProfile = _mergeLocalMetaIfNeeded(
-      updatedRow,
-      UserProfileModel.fromJson(updatedRow),
-    );
-    final history = await getUnitOccupantHistory(
-      currentProfile: updatedProfile,
-    );
-
-    return (profile: updatedProfile, history: history);
-  }
-
-  @override
   Future<List<UnitOccupantRecordModel>> getUnitOccupantHistory({
     required UserProfileModel currentProfile,
   }) async {
@@ -542,7 +435,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         return parsed;
       }
     } catch (_) {
-      // Fallback to local cache if table not migrated yet
+      // Fallback to local cache if table unavailable
     }
 
     final local = _readLocalHistory(unitCode);
@@ -610,7 +503,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
     } catch (_) {}
 
-    // Mirror in local cache for instant resilience
     final local = _readLocalHistory(unitCode).toList();
     final idx = local.indexWhere((e) => e.isCurrent);
     final updatedItem = UnitOccupantRecordModel(
@@ -631,108 +523,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     } else {
       local.insert(0, updatedItem);
     }
-    await _saveLocalHistory(unitCode, local);
-  }
-
-  Future<void> _recordHandoverHistory({
-    required UserProfileModel currentProfile,
-    required String unitCode,
-    required String newFullName,
-    required String newResidentType,
-    required String newEmail,
-    required String newPhoneWa,
-    required String handoverNote,
-    required DateTime now,
-  }) async {
-    final previousStart = currentProfile.movedInAt ?? DateTime(2025, 11, 20);
-    try {
-      final openRows = await _client
-          .from('unit_occupant_history')
-          .select('id')
-          .eq('unit_code', unitCode)
-          .isFilter('ended_at', null);
-
-      if ((openRows as List<dynamic>).isNotEmpty) {
-        await _client
-            .from('unit_occupant_history')
-            .update({'ended_at': now.toIso8601String()})
-            .eq('unit_code', unitCode)
-            .isFilter('ended_at', null);
-      } else if (currentProfile.fullName.trim().isNotEmpty) {
-        await _client.from('unit_occupant_history').insert({
-          'estate_id': currentProfile.estateId,
-          'profile_id': currentProfile.id,
-          'unit_code': unitCode,
-          'occupant_name': currentProfile.fullName,
-          'resident_type': currentProfile.residentType,
-          'contact_email': currentProfile.residentEmail,
-          'contact_phone': currentProfile.phoneWa,
-          'started_at': previousStart.toUtc().toIso8601String(),
-          'ended_at': now.toIso8601String(),
-          'handover_note': 'Penghuni awal',
-        });
-      }
-
-      await _client.from('unit_occupant_history').insert({
-        'estate_id': currentProfile.estateId,
-        'profile_id': currentProfile.id,
-        'unit_code': unitCode,
-        'occupant_name': newFullName,
-        'resident_type': newResidentType,
-        'contact_email': newEmail,
-        'contact_phone': newPhoneWa,
-        'started_at': now.toIso8601String(),
-        'handover_note': handoverNote,
-      });
-    } catch (_) {}
-
-    // Mirror locally so timeline updates immediately even without SQL migration
-    final local = _readLocalHistory(unitCode).toList();
-    if (local.isEmpty && currentProfile.fullName.trim().isNotEmpty) {
-      local.add(
-        UnitOccupantRecordModel(
-          id: 'prev-${previousStart.millisecondsSinceEpoch}',
-          unitCode: unitCode,
-          occupantName: currentProfile.fullName,
-          residentType: currentProfile.residentType,
-          contactEmail: currentProfile.residentEmail,
-          contactPhone: currentProfile.phoneWa,
-          startedAt: previousStart,
-          endedAt: now,
-          handoverNote: 'Penghuni awal',
-        ),
-      );
-    } else {
-      for (var i = 0; i < local.length; i++) {
-        if (local[i].isCurrent) {
-          local[i] = UnitOccupantRecordModel(
-            id: local[i].id,
-            unitCode: local[i].unitCode,
-            occupantName: local[i].occupantName,
-            residentType: local[i].residentType,
-            contactEmail: local[i].contactEmail,
-            contactPhone: local[i].contactPhone,
-            startedAt: local[i].startedAt,
-            endedAt: now,
-            handoverNote: local[i].handoverNote,
-          );
-        }
-      }
-    }
-    local.insert(
-      0,
-      UnitOccupantRecordModel(
-        id: 'cur-${now.millisecondsSinceEpoch}',
-        unitCode: unitCode,
-        occupantName: newFullName,
-        residentType: newResidentType,
-        contactEmail: newEmail,
-        contactPhone: newPhoneWa,
-        startedAt: now,
-        endedAt: null,
-        handoverNote: handoverNote,
-      ),
-    );
     await _saveLocalHistory(unitCode, local);
   }
 

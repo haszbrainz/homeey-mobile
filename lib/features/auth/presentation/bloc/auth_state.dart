@@ -18,6 +18,5 @@ abstract class AuthState with _$AuthState {
     @Default(false) bool isUpdatingProfile,
     @Default(false) bool isLoadingHistory,
     @Default(false) bool isAuthActionLoading,
-    @Default(false) bool handoverSuccess,
   }) = _AuthState;
 }

@@ -80,7 +80,6 @@ Future<void> initDependencies({
   sl.registerLazySingleton(() => UpdatePrivacyConsentsUsecase(sl()));
   sl.registerLazySingleton(() => UpdateWhatsappPhoneUsecase(sl()));
   sl.registerLazySingleton(() => UpdateResidentProfileUsecase(sl()));
-  sl.registerLazySingleton(() => HandoverHouseUsecase(sl()));
   sl.registerLazySingleton(() => GetUnitOccupantHistoryUsecase(sl()));
   sl.registerLazySingleton<AuthBloc>(
     () => AuthBloc(
@@ -93,7 +92,6 @@ Future<void> initDependencies({
       updatePrivacyConsentsUsecase: sl(),
       updateWhatsappPhoneUsecase: sl(),
       updateResidentProfileUsecase: sl(),
-      handoverHouseUsecase: sl(),
       getUnitOccupantHistoryUsecase: sl(),
     ),
   );

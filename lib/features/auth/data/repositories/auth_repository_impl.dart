@@ -72,26 +72,6 @@ class AuthRepositoryImpl implements AuthRepository {
   );
 
   @override
-  Future<({UserProfile profile, List<UnitOccupantRecord> history})>
-  handoverHouse({
-    required UserProfile currentProfile,
-    required String newFullName,
-    required String newResidentType,
-    required String newEmail,
-    required String newPhoneWa,
-    required String handoverNote,
-    String? newPassword,
-  }) => _remoteDataSource.handoverHouse(
-    currentProfile: UserProfileModel.fromEntity(currentProfile),
-    newFullName: newFullName,
-    newResidentType: newResidentType,
-    newEmail: newEmail,
-    newPhoneWa: newPhoneWa,
-    handoverNote: handoverNote,
-    newPassword: newPassword,
-  );
-
-  @override
   Future<List<UnitOccupantRecord>> getUnitOccupantHistory({
     required UserProfile currentProfile,
   }) => _remoteDataSource.getUnitOccupantHistory(

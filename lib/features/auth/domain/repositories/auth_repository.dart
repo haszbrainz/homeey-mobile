@@ -39,17 +39,6 @@ abstract class AuthRepository {
     required bool isInitialOnboarding,
   });
 
-  Future<({UserProfile profile, List<UnitOccupantRecord> history})>
-  handoverHouse({
-    required UserProfile currentProfile,
-    required String newFullName,
-    required String newResidentType,
-    required String newEmail,
-    required String newPhoneWa,
-    required String handoverNote,
-    String? newPassword,
-  });
-
   Future<List<UnitOccupantRecord>> getUnitOccupantHistory({
     required UserProfile currentProfile,
   });

@@ -24,7 +24,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required UpdatePrivacyConsentsUsecase updatePrivacyConsentsUsecase,
     required UpdateWhatsappPhoneUsecase updateWhatsappPhoneUsecase,
     required UpdateResidentProfileUsecase updateResidentProfileUsecase,
-    required HandoverHouseUsecase handoverHouseUsecase,
     required GetUnitOccupantHistoryUsecase getUnitOccupantHistoryUsecase,
   }) : _getCurrentProfileUsecase = getCurrentProfileUsecase,
        _loginUsecase = loginUsecase,
@@ -34,7 +33,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
        _updatePrivacyConsentsUsecase = updatePrivacyConsentsUsecase,
        _updateWhatsappPhoneUsecase = updateWhatsappPhoneUsecase,
        _updateResidentProfileUsecase = updateResidentProfileUsecase,
-       _handoverHouseUsecase = handoverHouseUsecase,
        _getUnitOccupantHistoryUsecase = getUnitOccupantHistoryUsecase,
        super(const AuthState()) {
     on<_CheckSession>(_onCheckSession);
@@ -47,7 +45,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<_PrivacyUpdated>(_onPrivacyUpdated);
     on<_WhatsappPhoneUpdated>(_onWhatsappPhoneUpdated);
     on<_ResidentProfileUpdated>(_onResidentProfileUpdated);
-    on<_HouseHandoverSubmitted>(_onHouseHandoverSubmitted);
     on<_OccupantHistoryRequested>(_onOccupantHistoryRequested);
     on<_ClearAuthFlows>(_onClearAuthFlows);
     on<_ClearFeedback>(_onClearFeedback);
@@ -72,7 +69,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final UpdatePrivacyConsentsUsecase _updatePrivacyConsentsUsecase;
   final UpdateWhatsappPhoneUsecase _updateWhatsappPhoneUsecase;
   final UpdateResidentProfileUsecase _updateResidentProfileUsecase;
-  final HandoverHouseUsecase _handoverHouseUsecase;
   final GetUnitOccupantHistoryUsecase _getUnitOccupantHistoryUsecase;
   StreamSubscription<AuthChangeEvent>? _authSub;
   Timer? _lockTimer;
@@ -129,7 +125,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           lockRemainingSeconds: 0,
           passwordResetEmailSent: null,
           isPasswordRecovery: false,
-          handoverSuccess: false,
         ),
       );
       if (profile.role == 'penghuni') {
@@ -394,63 +389,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  Future<void> _onHouseHandoverSubmitted(
-    _HouseHandoverSubmitted event,
-    Emitter<AuthState> emit,
-  ) async {
-    final current = state.profile;
-    if (current == null) return;
-
-    final sanitized = WhatsappShareHelper.sanitizePhone(event.newPhoneWa);
-    if (sanitized.length < 10 || sanitized.length > 15) {
-      emit(
-        state.copyWith(
-          errorMessage:
-              'Masukkan nomor WhatsApp yang valid (10 sampai 15 angka).',
-        ),
-      );
-      return;
-    }
-
-    emit(
-      state.copyWith(
-        isUpdatingProfile: true,
-        handoverSuccess: false,
-        errorMessage: null,
-        feedbackMessage: null,
-      ),
-    );
-    try {
-      final res = await _handoverHouseUsecase(
-        currentProfile: current,
-        newFullName: event.newFullName,
-        newResidentType: event.newResidentType,
-        newEmail: event.newEmail,
-        newPhoneWa: sanitized,
-        handoverNote: event.handoverNote,
-        newPassword: event.newPassword,
-      );
-      emit(
-        state.copyWith(
-          profile: res.profile,
-          occupantHistory: res.history,
-          isUpdatingProfile: false,
-          handoverSuccess: true,
-          feedbackMessage:
-              'Serah terima selesai. Seluruh riwayat Blok ${res.profile.unitCode ?? '-'} tetap utuh.',
-        ),
-      );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          isUpdatingProfile: false,
-          handoverSuccess: false,
-          errorMessage: ErrorMapper.mapMessage(e),
-        ),
-      );
-    }
-  }
-
   Future<void> _onOccupantHistoryRequested(
     _OccupantHistoryRequested event,
     Emitter<AuthState> emit,
@@ -475,19 +413,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         errorMessage: null,
         feedbackMessage: null,
         passwordResetEmailSent: null,
-        handoverSuccess: false,
       ),
     );
   }
 
   void _onClearFeedback(_ClearFeedback event, Emitter<AuthState> emit) {
-    emit(
-      state.copyWith(
-        feedbackMessage: null,
-        errorMessage: null,
-        handoverSuccess: false,
-      ),
-    );
+    emit(state.copyWith(feedbackMessage: null, errorMessage: null));
   }
 
   void _onClearError(_ClearError event, Emitter<AuthState> emit) {

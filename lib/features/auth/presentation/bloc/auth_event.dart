@@ -28,14 +28,6 @@ sealed class AuthEvent with _$AuthEvent {
     required String phoneWa,
     @Default(false) bool isInitialOnboarding,
   }) = _ResidentProfileUpdated;
-  const factory AuthEvent.houseHandoverSubmitted({
-    required String newFullName,
-    required String newResidentType,
-    required String newEmail,
-    required String newPhoneWa,
-    required String handoverNote,
-    String? newPassword,
-  }) = _HouseHandoverSubmitted;
   const factory AuthEvent.occupantHistoryRequested() =
       _OccupantHistoryRequested;
   const factory AuthEvent.clearAuthFlows() = _ClearAuthFlows;
