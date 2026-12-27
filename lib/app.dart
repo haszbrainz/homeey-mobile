@@ -29,6 +29,15 @@ class _HomeeyAppState extends State<HomeeyApp> {
     sl<AuthBloc>().add(const AuthEvent.checkSession());
   }
 
+  void _resetAllSessionBlocs() {
+    sl<ResidentDashboardCubit>().reset();
+    sl<ResidentTicketsBloc>().add(const ResidentTicketsEvent.reset());
+    sl<SafetyBloc>().add(const SafetyEvent.reset());
+    sl<SecurityBloc>().add(const SecurityEvent.reset());
+    sl<ServicesCubit>().reset();
+    sl<TechnicianBloc>().add(const TechnicianEvent.reset());
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -46,15 +55,19 @@ class _HomeeyAppState extends State<HomeeyApp> {
         BlocProvider<SecurityBloc>.value(value: sl<SecurityBloc>()),
         BlocProvider<ServicesCubit>.value(value: sl<ServicesCubit>()),
       ],
-      child: BlocBuilder<ThemeCubit, HomeeyThemeMode>(
-        builder: (context, themeMode) {
-          return MaterialApp.router(
-            title: 'Homeey',
-            debugShowCheckedModeBanner: false,
-            theme: HomeeyTheme.build(themeMode),
-            routerConfig: _appRouter.router,
-          );
-        },
+      child: BlocListener<AuthBloc, AuthState>(
+        listenWhen: (prev, curr) => prev.profile?.id != curr.profile?.id,
+        listener: (_, _) => _resetAllSessionBlocs(),
+        child: BlocBuilder<ThemeCubit, HomeeyThemeMode>(
+          builder: (context, themeMode) {
+            return MaterialApp.router(
+              title: 'Homeey',
+              debugShowCheckedModeBanner: false,
+              theme: HomeeyTheme.build(themeMode),
+              routerConfig: _appRouter.router,
+            );
+          },
+        ),
       ),
     );
   }

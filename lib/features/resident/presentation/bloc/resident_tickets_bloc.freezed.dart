@@ -55,7 +55,7 @@ extension ResidentTicketsEventPatterns on ResidentTicketsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadRequested value)?  loadRequested,TResult Function( _FilterChanged value)?  filterChanged,TResult Function( _ConfirmRequested value)?  confirmRequested,TResult Function( _ReopenRequested value)?  reopenRequested,TResult Function( _TicketCreated value)?  ticketCreated,TResult Function( _ClearFeedback value)?  clearFeedback,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadRequested value)?  loadRequested,TResult Function( _FilterChanged value)?  filterChanged,TResult Function( _ConfirmRequested value)?  confirmRequested,TResult Function( _ReopenRequested value)?  reopenRequested,TResult Function( _TicketCreated value)?  ticketCreated,TResult Function( _ClearFeedback value)?  clearFeedback,TResult Function( _ResetTickets value)?  reset,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _LoadRequested() when loadRequested != null:
@@ -64,7 +64,8 @@ return filterChanged(_that);case _ConfirmRequested() when confirmRequested != nu
 return confirmRequested(_that);case _ReopenRequested() when reopenRequested != null:
 return reopenRequested(_that);case _TicketCreated() when ticketCreated != null:
 return ticketCreated(_that);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _ResetTickets() when reset != null:
+return reset(_that);case _:
   return orElse();
 
 }
@@ -82,7 +83,7 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadRequested value)  loadRequested,required TResult Function( _FilterChanged value)  filterChanged,required TResult Function( _ConfirmRequested value)  confirmRequested,required TResult Function( _ReopenRequested value)  reopenRequested,required TResult Function( _TicketCreated value)  ticketCreated,required TResult Function( _ClearFeedback value)  clearFeedback,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadRequested value)  loadRequested,required TResult Function( _FilterChanged value)  filterChanged,required TResult Function( _ConfirmRequested value)  confirmRequested,required TResult Function( _ReopenRequested value)  reopenRequested,required TResult Function( _TicketCreated value)  ticketCreated,required TResult Function( _ClearFeedback value)  clearFeedback,required TResult Function( _ResetTickets value)  reset,}){
 final _that = this;
 switch (_that) {
 case _LoadRequested():
@@ -91,7 +92,8 @@ return filterChanged(_that);case _ConfirmRequested():
 return confirmRequested(_that);case _ReopenRequested():
 return reopenRequested(_that);case _TicketCreated():
 return ticketCreated(_that);case _ClearFeedback():
-return clearFeedback(_that);}
+return clearFeedback(_that);case _ResetTickets():
+return reset(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -105,7 +107,7 @@ return clearFeedback(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadRequested value)?  loadRequested,TResult? Function( _FilterChanged value)?  filterChanged,TResult? Function( _ConfirmRequested value)?  confirmRequested,TResult? Function( _ReopenRequested value)?  reopenRequested,TResult? Function( _TicketCreated value)?  ticketCreated,TResult? Function( _ClearFeedback value)?  clearFeedback,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadRequested value)?  loadRequested,TResult? Function( _FilterChanged value)?  filterChanged,TResult? Function( _ConfirmRequested value)?  confirmRequested,TResult? Function( _ReopenRequested value)?  reopenRequested,TResult? Function( _TicketCreated value)?  ticketCreated,TResult? Function( _ClearFeedback value)?  clearFeedback,TResult? Function( _ResetTickets value)?  reset,}){
 final _that = this;
 switch (_that) {
 case _LoadRequested() when loadRequested != null:
@@ -114,7 +116,8 @@ return filterChanged(_that);case _ConfirmRequested() when confirmRequested != nu
 return confirmRequested(_that);case _ReopenRequested() when reopenRequested != null:
 return reopenRequested(_that);case _TicketCreated() when ticketCreated != null:
 return ticketCreated(_that);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _ResetTickets() when reset != null:
+return reset(_that);case _:
   return null;
 
 }
@@ -131,7 +134,7 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadRequested,TResult Function( String filter)?  filterChanged,TResult Function( String ticketId)?  confirmRequested,TResult Function( String ticketId)?  reopenRequested,TResult Function( Ticket ticket)?  ticketCreated,TResult Function()?  clearFeedback,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadRequested,TResult Function( String filter)?  filterChanged,TResult Function( String ticketId)?  confirmRequested,TResult Function( String ticketId)?  reopenRequested,TResult Function( Ticket ticket)?  ticketCreated,TResult Function()?  clearFeedback,TResult Function()?  reset,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoadRequested() when loadRequested != null:
 return loadRequested();case _FilterChanged() when filterChanged != null:
@@ -139,7 +142,8 @@ return filterChanged(_that.filter);case _ConfirmRequested() when confirmRequeste
 return confirmRequested(_that.ticketId);case _ReopenRequested() when reopenRequested != null:
 return reopenRequested(_that.ticketId);case _TicketCreated() when ticketCreated != null:
 return ticketCreated(_that.ticket);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _ResetTickets() when reset != null:
+return reset();case _:
   return orElse();
 
 }
@@ -157,7 +161,7 @@ return clearFeedback();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadRequested,required TResult Function( String filter)  filterChanged,required TResult Function( String ticketId)  confirmRequested,required TResult Function( String ticketId)  reopenRequested,required TResult Function( Ticket ticket)  ticketCreated,required TResult Function()  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadRequested,required TResult Function( String filter)  filterChanged,required TResult Function( String ticketId)  confirmRequested,required TResult Function( String ticketId)  reopenRequested,required TResult Function( Ticket ticket)  ticketCreated,required TResult Function()  clearFeedback,required TResult Function()  reset,}) {final _that = this;
 switch (_that) {
 case _LoadRequested():
 return loadRequested();case _FilterChanged():
@@ -165,7 +169,8 @@ return filterChanged(_that.filter);case _ConfirmRequested():
 return confirmRequested(_that.ticketId);case _ReopenRequested():
 return reopenRequested(_that.ticketId);case _TicketCreated():
 return ticketCreated(_that.ticket);case _ClearFeedback():
-return clearFeedback();}
+return clearFeedback();case _ResetTickets():
+return reset();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -179,7 +184,7 @@ return clearFeedback();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadRequested,TResult? Function( String filter)?  filterChanged,TResult? Function( String ticketId)?  confirmRequested,TResult? Function( String ticketId)?  reopenRequested,TResult? Function( Ticket ticket)?  ticketCreated,TResult? Function()?  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadRequested,TResult? Function( String filter)?  filterChanged,TResult? Function( String ticketId)?  confirmRequested,TResult? Function( String ticketId)?  reopenRequested,TResult? Function( Ticket ticket)?  ticketCreated,TResult? Function()?  clearFeedback,TResult? Function()?  reset,}) {final _that = this;
 switch (_that) {
 case _LoadRequested() when loadRequested != null:
 return loadRequested();case _FilterChanged() when filterChanged != null:
@@ -187,7 +192,8 @@ return filterChanged(_that.filter);case _ConfirmRequested() when confirmRequeste
 return confirmRequested(_that.ticketId);case _ReopenRequested() when reopenRequested != null:
 return reopenRequested(_that.ticketId);case _TicketCreated() when ticketCreated != null:
 return ticketCreated(_that.ticket);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _ResetTickets() when reset != null:
+return reset();case _:
   return null;
 
 }
@@ -515,6 +521,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'ResidentTicketsEvent.clearFeedback()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _ResetTickets implements ResidentTicketsEvent {
+  const _ResetTickets();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResetTickets);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'ResidentTicketsEvent.reset()';
 }
 
 

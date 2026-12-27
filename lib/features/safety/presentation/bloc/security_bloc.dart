@@ -27,6 +27,7 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
     on<_RealtimeEventReceived>(_onRealtimeEvent);
     on<_AdvancePressed>(_onAdvance);
     on<_SecurityClearFeedback>(_onClearFeedback);
+    on<_SecurityReset>(_onReset);
   }
 
   final GetSecurityReportsUsecase _getReports;
@@ -136,6 +137,15 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
     Emitter<SecurityState> emit,
   ) {
     emit(state.copyWith(errorMessage: null, successMessage: null));
+  }
+
+  Future<void> _onReset(
+    _SecurityReset event,
+    Emitter<SecurityState> emit,
+  ) async {
+    await _realtimeSub?.cancel();
+    _realtimeSub = null;
+    emit(const SecurityState());
   }
 
   @override

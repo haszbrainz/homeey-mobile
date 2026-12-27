@@ -45,6 +45,7 @@ class TechnicianBloc extends Bloc<TechnicianEvent, TechnicianState> {
     on<_StartWorkPressed>(_onStartWork);
     on<_FinishWorkPressed>(_onFinishWork);
     on<_ClearFeedback>(_onClearFeedback);
+    on<_ResetTechnician>(_onReset);
 
     _connSub = connectivityService.onStatusChanged.listen((online) {
       if (online && !state.isOfflineMode && state.pendingQueue.isNotEmpty) {
@@ -279,6 +280,10 @@ class TechnicianBloc extends Bloc<TechnicianEvent, TechnicianState> {
 
   void _onClearFeedback(_ClearFeedback event, Emitter<TechnicianState> emit) {
     emit(state.copyWith(errorMessage: null, successMessage: null));
+  }
+
+  void _onReset(_ResetTechnician event, Emitter<TechnicianState> emit) {
+    emit(const TechnicianState());
   }
 
   @override

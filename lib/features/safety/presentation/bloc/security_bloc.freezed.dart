@@ -55,7 +55,7 @@ extension SecurityEventPatterns on SecurityEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _SecurityStarted value)?  started,TResult Function( _SecurityRefreshRequested value)?  refreshRequested,TResult Function( _RealtimeEventReceived value)?  realtimeEventReceived,TResult Function( _AdvancePressed value)?  advancePressed,TResult Function( _SecurityClearFeedback value)?  clearFeedback,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _SecurityStarted value)?  started,TResult Function( _SecurityRefreshRequested value)?  refreshRequested,TResult Function( _RealtimeEventReceived value)?  realtimeEventReceived,TResult Function( _AdvancePressed value)?  advancePressed,TResult Function( _SecurityClearFeedback value)?  clearFeedback,TResult Function( _SecurityReset value)?  reset,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _SecurityStarted() when started != null:
@@ -63,7 +63,8 @@ return started(_that);case _SecurityRefreshRequested() when refreshRequested != 
 return refreshRequested(_that);case _RealtimeEventReceived() when realtimeEventReceived != null:
 return realtimeEventReceived(_that);case _AdvancePressed() when advancePressed != null:
 return advancePressed(_that);case _SecurityClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _SecurityReset() when reset != null:
+return reset(_that);case _:
   return orElse();
 
 }
@@ -81,7 +82,7 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _SecurityStarted value)  started,required TResult Function( _SecurityRefreshRequested value)  refreshRequested,required TResult Function( _RealtimeEventReceived value)  realtimeEventReceived,required TResult Function( _AdvancePressed value)  advancePressed,required TResult Function( _SecurityClearFeedback value)  clearFeedback,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _SecurityStarted value)  started,required TResult Function( _SecurityRefreshRequested value)  refreshRequested,required TResult Function( _RealtimeEventReceived value)  realtimeEventReceived,required TResult Function( _AdvancePressed value)  advancePressed,required TResult Function( _SecurityClearFeedback value)  clearFeedback,required TResult Function( _SecurityReset value)  reset,}){
 final _that = this;
 switch (_that) {
 case _SecurityStarted():
@@ -89,7 +90,8 @@ return started(_that);case _SecurityRefreshRequested():
 return refreshRequested(_that);case _RealtimeEventReceived():
 return realtimeEventReceived(_that);case _AdvancePressed():
 return advancePressed(_that);case _SecurityClearFeedback():
-return clearFeedback(_that);}
+return clearFeedback(_that);case _SecurityReset():
+return reset(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -103,7 +105,7 @@ return clearFeedback(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _SecurityStarted value)?  started,TResult? Function( _SecurityRefreshRequested value)?  refreshRequested,TResult? Function( _RealtimeEventReceived value)?  realtimeEventReceived,TResult? Function( _AdvancePressed value)?  advancePressed,TResult? Function( _SecurityClearFeedback value)?  clearFeedback,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _SecurityStarted value)?  started,TResult? Function( _SecurityRefreshRequested value)?  refreshRequested,TResult? Function( _RealtimeEventReceived value)?  realtimeEventReceived,TResult? Function( _AdvancePressed value)?  advancePressed,TResult? Function( _SecurityClearFeedback value)?  clearFeedback,TResult? Function( _SecurityReset value)?  reset,}){
 final _that = this;
 switch (_that) {
 case _SecurityStarted() when started != null:
@@ -111,7 +113,8 @@ return started(_that);case _SecurityRefreshRequested() when refreshRequested != 
 return refreshRequested(_that);case _RealtimeEventReceived() when realtimeEventReceived != null:
 return realtimeEventReceived(_that);case _AdvancePressed() when advancePressed != null:
 return advancePressed(_that);case _SecurityClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _SecurityReset() when reset != null:
+return reset(_that);case _:
   return null;
 
 }
@@ -128,14 +131,15 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( SafetyReport report)?  realtimeEventReceived,TResult Function( String reportId)?  advancePressed,TResult Function()?  clearFeedback,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshRequested,TResult Function( SafetyReport report)?  realtimeEventReceived,TResult Function( String reportId)?  advancePressed,TResult Function()?  clearFeedback,TResult Function()?  reset,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SecurityStarted() when started != null:
 return started();case _SecurityRefreshRequested() when refreshRequested != null:
 return refreshRequested();case _RealtimeEventReceived() when realtimeEventReceived != null:
 return realtimeEventReceived(_that.report);case _AdvancePressed() when advancePressed != null:
 return advancePressed(_that.reportId);case _SecurityClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _SecurityReset() when reset != null:
+return reset();case _:
   return orElse();
 
 }
@@ -153,14 +157,15 @@ return clearFeedback();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( SafetyReport report)  realtimeEventReceived,required TResult Function( String reportId)  advancePressed,required TResult Function()  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshRequested,required TResult Function( SafetyReport report)  realtimeEventReceived,required TResult Function( String reportId)  advancePressed,required TResult Function()  clearFeedback,required TResult Function()  reset,}) {final _that = this;
 switch (_that) {
 case _SecurityStarted():
 return started();case _SecurityRefreshRequested():
 return refreshRequested();case _RealtimeEventReceived():
 return realtimeEventReceived(_that.report);case _AdvancePressed():
 return advancePressed(_that.reportId);case _SecurityClearFeedback():
-return clearFeedback();}
+return clearFeedback();case _SecurityReset():
+return reset();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -174,14 +179,15 @@ return clearFeedback();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( SafetyReport report)?  realtimeEventReceived,TResult? Function( String reportId)?  advancePressed,TResult? Function()?  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshRequested,TResult? Function( SafetyReport report)?  realtimeEventReceived,TResult? Function( String reportId)?  advancePressed,TResult? Function()?  clearFeedback,TResult? Function()?  reset,}) {final _that = this;
 switch (_that) {
 case _SecurityStarted() when started != null:
 return started();case _SecurityRefreshRequested() when refreshRequested != null:
 return refreshRequested();case _RealtimeEventReceived() when realtimeEventReceived != null:
 return realtimeEventReceived(_that.report);case _AdvancePressed() when advancePressed != null:
 return advancePressed(_that.reportId);case _SecurityClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _SecurityReset() when reset != null:
+return reset();case _:
   return null;
 
 }
@@ -409,6 +415,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'SecurityEvent.clearFeedback()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _SecurityReset implements SecurityEvent {
+  const _SecurityReset();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SecurityReset);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'SecurityEvent.reset()';
 }
 
 

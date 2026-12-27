@@ -21,6 +21,7 @@ class SafetyBloc extends Bloc<SafetyEvent, SafetyState> {
     on<_SosSubmitted>(_onSendSos);
     on<_ObservationSubmitted>(_onSendObservation);
     on<_ClearFeedback>(_onClearFeedback);
+    on<_ResetSafety>(_onReset);
   }
 
   final GetMySafetyReportsUsecase _getMyReports;
@@ -124,5 +125,9 @@ class SafetyBloc extends Bloc<SafetyEvent, SafetyState> {
         lastCreatedReport: null,
       ),
     );
+  }
+
+  void _onReset(_ResetSafety event, Emitter<SafetyState> emit) {
+    emit(const SafetyState());
   }
 }

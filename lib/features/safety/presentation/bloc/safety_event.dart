@@ -14,4 +14,5 @@ sealed class SafetyEvent with _$SafetyEvent {
     required bool isAnonymous,
   }) = _ObservationSubmitted;
   const factory SafetyEvent.clearFeedback() = _ClearFeedback;
+  const factory SafetyEvent.reset() = _ResetSafety;
 }

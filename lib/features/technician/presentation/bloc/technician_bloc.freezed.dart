@@ -55,7 +55,7 @@ extension TechnicianEventPatterns on TechnicianEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadTasks value)?  loadTasks,TResult Function( _OfflineModeToggled value)?  offlineModeToggled,TResult Function( _SyncRequested value)?  syncRequested,TResult Function( _PhotoCaptured value)?  photoCaptured,TResult Function( _ChecklistChanged value)?  checklistChanged,TResult Function( _MaterialAdded value)?  materialAdded,TResult Function( _StartWorkPressed value)?  startWorkPressed,TResult Function( _FinishWorkPressed value)?  finishWorkPressed,TResult Function( _ClearFeedback value)?  clearFeedback,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadTasks value)?  loadTasks,TResult Function( _OfflineModeToggled value)?  offlineModeToggled,TResult Function( _SyncRequested value)?  syncRequested,TResult Function( _PhotoCaptured value)?  photoCaptured,TResult Function( _ChecklistChanged value)?  checklistChanged,TResult Function( _MaterialAdded value)?  materialAdded,TResult Function( _StartWorkPressed value)?  startWorkPressed,TResult Function( _FinishWorkPressed value)?  finishWorkPressed,TResult Function( _ClearFeedback value)?  clearFeedback,TResult Function( _ResetTechnician value)?  reset,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _LoadTasks() when loadTasks != null:
@@ -67,7 +67,8 @@ return checklistChanged(_that);case _MaterialAdded() when materialAdded != null:
 return materialAdded(_that);case _StartWorkPressed() when startWorkPressed != null:
 return startWorkPressed(_that);case _FinishWorkPressed() when finishWorkPressed != null:
 return finishWorkPressed(_that);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _ResetTechnician() when reset != null:
+return reset(_that);case _:
   return orElse();
 
 }
@@ -85,7 +86,7 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadTasks value)  loadTasks,required TResult Function( _OfflineModeToggled value)  offlineModeToggled,required TResult Function( _SyncRequested value)  syncRequested,required TResult Function( _PhotoCaptured value)  photoCaptured,required TResult Function( _ChecklistChanged value)  checklistChanged,required TResult Function( _MaterialAdded value)  materialAdded,required TResult Function( _StartWorkPressed value)  startWorkPressed,required TResult Function( _FinishWorkPressed value)  finishWorkPressed,required TResult Function( _ClearFeedback value)  clearFeedback,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadTasks value)  loadTasks,required TResult Function( _OfflineModeToggled value)  offlineModeToggled,required TResult Function( _SyncRequested value)  syncRequested,required TResult Function( _PhotoCaptured value)  photoCaptured,required TResult Function( _ChecklistChanged value)  checklistChanged,required TResult Function( _MaterialAdded value)  materialAdded,required TResult Function( _StartWorkPressed value)  startWorkPressed,required TResult Function( _FinishWorkPressed value)  finishWorkPressed,required TResult Function( _ClearFeedback value)  clearFeedback,required TResult Function( _ResetTechnician value)  reset,}){
 final _that = this;
 switch (_that) {
 case _LoadTasks():
@@ -97,7 +98,8 @@ return checklistChanged(_that);case _MaterialAdded():
 return materialAdded(_that);case _StartWorkPressed():
 return startWorkPressed(_that);case _FinishWorkPressed():
 return finishWorkPressed(_that);case _ClearFeedback():
-return clearFeedback(_that);}
+return clearFeedback(_that);case _ResetTechnician():
+return reset(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -111,7 +113,7 @@ return clearFeedback(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadTasks value)?  loadTasks,TResult? Function( _OfflineModeToggled value)?  offlineModeToggled,TResult? Function( _SyncRequested value)?  syncRequested,TResult? Function( _PhotoCaptured value)?  photoCaptured,TResult? Function( _ChecklistChanged value)?  checklistChanged,TResult? Function( _MaterialAdded value)?  materialAdded,TResult? Function( _StartWorkPressed value)?  startWorkPressed,TResult? Function( _FinishWorkPressed value)?  finishWorkPressed,TResult? Function( _ClearFeedback value)?  clearFeedback,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadTasks value)?  loadTasks,TResult? Function( _OfflineModeToggled value)?  offlineModeToggled,TResult? Function( _SyncRequested value)?  syncRequested,TResult? Function( _PhotoCaptured value)?  photoCaptured,TResult? Function( _ChecklistChanged value)?  checklistChanged,TResult? Function( _MaterialAdded value)?  materialAdded,TResult? Function( _StartWorkPressed value)?  startWorkPressed,TResult? Function( _FinishWorkPressed value)?  finishWorkPressed,TResult? Function( _ClearFeedback value)?  clearFeedback,TResult? Function( _ResetTechnician value)?  reset,}){
 final _that = this;
 switch (_that) {
 case _LoadTasks() when loadTasks != null:
@@ -123,7 +125,8 @@ return checklistChanged(_that);case _MaterialAdded() when materialAdded != null:
 return materialAdded(_that);case _StartWorkPressed() when startWorkPressed != null:
 return startWorkPressed(_that);case _FinishWorkPressed() when finishWorkPressed != null:
 return finishWorkPressed(_that);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _ResetTechnician() when reset != null:
+return reset(_that);case _:
   return null;
 
 }
@@ -140,7 +143,7 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadTasks,TResult Function( bool isOffline)?  offlineModeToggled,TResult Function()?  syncRequested,TResult Function( Ticket ticket,  bool isBefore,  Uint8List bytes)?  photoCaptured,TResult Function( Ticket ticket,  bool atap,  bool air,  bool listrik)?  checklistChanged,TResult Function( Ticket ticket,  String itemName,  int amount)?  materialAdded,TResult Function( Ticket ticket)?  startWorkPressed,TResult Function( Ticket ticket)?  finishWorkPressed,TResult Function()?  clearFeedback,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadTasks,TResult Function( bool isOffline)?  offlineModeToggled,TResult Function()?  syncRequested,TResult Function( Ticket ticket,  bool isBefore,  Uint8List bytes)?  photoCaptured,TResult Function( Ticket ticket,  bool atap,  bool air,  bool listrik)?  checklistChanged,TResult Function( Ticket ticket,  String itemName,  int amount)?  materialAdded,TResult Function( Ticket ticket)?  startWorkPressed,TResult Function( Ticket ticket)?  finishWorkPressed,TResult Function()?  clearFeedback,TResult Function()?  reset,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoadTasks() when loadTasks != null:
 return loadTasks();case _OfflineModeToggled() when offlineModeToggled != null:
@@ -151,7 +154,8 @@ return checklistChanged(_that.ticket,_that.atap,_that.air,_that.listrik);case _M
 return materialAdded(_that.ticket,_that.itemName,_that.amount);case _StartWorkPressed() when startWorkPressed != null:
 return startWorkPressed(_that.ticket);case _FinishWorkPressed() when finishWorkPressed != null:
 return finishWorkPressed(_that.ticket);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _ResetTechnician() when reset != null:
+return reset();case _:
   return orElse();
 
 }
@@ -169,7 +173,7 @@ return clearFeedback();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadTasks,required TResult Function( bool isOffline)  offlineModeToggled,required TResult Function()  syncRequested,required TResult Function( Ticket ticket,  bool isBefore,  Uint8List bytes)  photoCaptured,required TResult Function( Ticket ticket,  bool atap,  bool air,  bool listrik)  checklistChanged,required TResult Function( Ticket ticket,  String itemName,  int amount)  materialAdded,required TResult Function( Ticket ticket)  startWorkPressed,required TResult Function( Ticket ticket)  finishWorkPressed,required TResult Function()  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadTasks,required TResult Function( bool isOffline)  offlineModeToggled,required TResult Function()  syncRequested,required TResult Function( Ticket ticket,  bool isBefore,  Uint8List bytes)  photoCaptured,required TResult Function( Ticket ticket,  bool atap,  bool air,  bool listrik)  checklistChanged,required TResult Function( Ticket ticket,  String itemName,  int amount)  materialAdded,required TResult Function( Ticket ticket)  startWorkPressed,required TResult Function( Ticket ticket)  finishWorkPressed,required TResult Function()  clearFeedback,required TResult Function()  reset,}) {final _that = this;
 switch (_that) {
 case _LoadTasks():
 return loadTasks();case _OfflineModeToggled():
@@ -180,7 +184,8 @@ return checklistChanged(_that.ticket,_that.atap,_that.air,_that.listrik);case _M
 return materialAdded(_that.ticket,_that.itemName,_that.amount);case _StartWorkPressed():
 return startWorkPressed(_that.ticket);case _FinishWorkPressed():
 return finishWorkPressed(_that.ticket);case _ClearFeedback():
-return clearFeedback();}
+return clearFeedback();case _ResetTechnician():
+return reset();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -194,7 +199,7 @@ return clearFeedback();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadTasks,TResult? Function( bool isOffline)?  offlineModeToggled,TResult? Function()?  syncRequested,TResult? Function( Ticket ticket,  bool isBefore,  Uint8List bytes)?  photoCaptured,TResult? Function( Ticket ticket,  bool atap,  bool air,  bool listrik)?  checklistChanged,TResult? Function( Ticket ticket,  String itemName,  int amount)?  materialAdded,TResult? Function( Ticket ticket)?  startWorkPressed,TResult? Function( Ticket ticket)?  finishWorkPressed,TResult? Function()?  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadTasks,TResult? Function( bool isOffline)?  offlineModeToggled,TResult? Function()?  syncRequested,TResult? Function( Ticket ticket,  bool isBefore,  Uint8List bytes)?  photoCaptured,TResult? Function( Ticket ticket,  bool atap,  bool air,  bool listrik)?  checklistChanged,TResult? Function( Ticket ticket,  String itemName,  int amount)?  materialAdded,TResult? Function( Ticket ticket)?  startWorkPressed,TResult? Function( Ticket ticket)?  finishWorkPressed,TResult? Function()?  clearFeedback,TResult? Function()?  reset,}) {final _that = this;
 switch (_that) {
 case _LoadTasks() when loadTasks != null:
 return loadTasks();case _OfflineModeToggled() when offlineModeToggled != null:
@@ -205,7 +210,8 @@ return checklistChanged(_that.ticket,_that.atap,_that.air,_that.listrik);case _M
 return materialAdded(_that.ticket,_that.itemName,_that.amount);case _StartWorkPressed() when startWorkPressed != null:
 return startWorkPressed(_that.ticket);case _FinishWorkPressed() when finishWorkPressed != null:
 return finishWorkPressed(_that.ticket);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _ResetTechnician() when reset != null:
+return reset();case _:
   return null;
 
 }
@@ -711,6 +717,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'TechnicianEvent.clearFeedback()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _ResetTechnician implements TechnicianEvent {
+  const _ResetTechnician();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResetTechnician);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'TechnicianEvent.reset()';
 }
 
 

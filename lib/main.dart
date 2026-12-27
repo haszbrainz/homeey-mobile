@@ -35,6 +35,9 @@ Future<void> main() async {
     publishableKey: EnvConfig.isSupabaseConfigured
         ? EnvConfig.supabaseAnonKey
         : 'placeholder-anon-key',
+    authOptions: const FlutterAuthClientOptions(
+      localStorage: EmptyLocalStorage(),
+    ),
   );
 
   await initDependencies(

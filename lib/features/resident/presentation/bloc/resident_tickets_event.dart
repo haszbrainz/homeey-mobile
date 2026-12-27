@@ -12,4 +12,5 @@ sealed class ResidentTicketsEvent with _$ResidentTicketsEvent {
   const factory ResidentTicketsEvent.ticketCreated(Ticket ticket) =
       _TicketCreated;
   const factory ResidentTicketsEvent.clearFeedback() = _ClearFeedback;
+  const factory ResidentTicketsEvent.reset() = _ResetTickets;
 }

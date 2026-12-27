@@ -24,6 +24,7 @@ class ResidentTicketsBloc
     on<_ReopenRequested>(_onReopen);
     on<_TicketCreated>(_onTicketCreated);
     on<_ClearFeedback>(_onClearFeedback);
+    on<_ResetTickets>(_onReset);
   }
 
   final GetResidentTicketsUsecase _getTicketsUsecase;
@@ -144,5 +145,9 @@ class ResidentTicketsBloc
     Emitter<ResidentTicketsState> emit,
   ) {
     emit(state.copyWith(errorMessage: null, successMessage: null));
+  }
+
+  void _onReset(_ResetTickets event, Emitter<ResidentTicketsState> emit) {
+    emit(const ResidentTicketsState());
   }
 }

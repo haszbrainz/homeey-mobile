@@ -8,4 +8,5 @@ sealed class SecurityEvent with _$SecurityEvent {
       _RealtimeEventReceived;
   const factory SecurityEvent.advancePressed(String reportId) = _AdvancePressed;
   const factory SecurityEvent.clearFeedback() = _SecurityClearFeedback;
+  const factory SecurityEvent.reset() = _SecurityReset;
 }

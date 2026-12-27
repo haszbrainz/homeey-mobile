@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:homeey_mobile/core/constants/homeey_constants.dart';
@@ -17,6 +18,7 @@ import 'package:homeey_mobile/features/auth/domain/usecases/auth_usecases.dart';
 import 'package:homeey_mobile/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:homeey_mobile/features/auth/presentation/pages/complete_resident_profile_page.dart';
 import 'package:homeey_mobile/features/auth/presentation/pages/forgot_password_page.dart';
+import 'package:homeey_mobile/features/auth/presentation/pages/login_page.dart';
 import 'package:homeey_mobile/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:homeey_mobile/features/auth/presentation/pages/splash_page.dart';
 import 'package:homeey_mobile/features/resident/domain/entities/rapor_rumah.dart';
@@ -136,6 +138,10 @@ void main() {
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
     GoogleFonts.config.allowRuntimeFetching = false;
+    dotenv.loadFromString(
+      envString:
+          'SUPABASE_URL=https://test.supabase.co\nSUPABASE_ANON_KEY=test-anon-key\nWEB_API_BASE_URL=https://homeey-website.vercel.app',
+    );
   });
   group('Homeey Business Rules', () {
     test(
@@ -806,6 +812,33 @@ void main() {
         await tester.pump();
         expect(find.text('Buat kata sandi baru'), findsOneWidget);
         expect(find.text('Simpan kata sandi baru'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'LoginPage selalu menggunakan mode terang walau aplikasi dalam mode gelap',
+      (tester) async {
+        final repo = _FakeAuthRepository();
+        final bloc = _createTestAuthBloc(repo);
+        addTearDown(() async {
+          await bloc.close();
+          repo.dispose();
+        });
+
+        await tester.pumpWidget(
+          BlocProvider<AuthBloc>.value(
+            value: bloc,
+            child: MaterialApp(
+              theme: HomeeyTheme.build(HomeeyThemeMode.dark),
+              home: const LoginPage(),
+            ),
+          ),
+        );
+        await tester.pump();
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        expect(scaffold.backgroundColor, HomeeyColors.light.surface);
+        expect(find.text('Masuk ke Homeey'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

@@ -55,14 +55,15 @@ extension SafetyEventPatterns on SafetyEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadMyReports value)?  loadMyReports,TResult Function( _SosSubmitted value)?  sosSubmitted,TResult Function( _ObservationSubmitted value)?  observationSubmitted,TResult Function( _ClearFeedback value)?  clearFeedback,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadMyReports value)?  loadMyReports,TResult Function( _SosSubmitted value)?  sosSubmitted,TResult Function( _ObservationSubmitted value)?  observationSubmitted,TResult Function( _ClearFeedback value)?  clearFeedback,TResult Function( _ResetSafety value)?  reset,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _LoadMyReports() when loadMyReports != null:
 return loadMyReports(_that);case _SosSubmitted() when sosSubmitted != null:
 return sosSubmitted(_that);case _ObservationSubmitted() when observationSubmitted != null:
 return observationSubmitted(_that);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _ResetSafety() when reset != null:
+return reset(_that);case _:
   return orElse();
 
 }
@@ -80,14 +81,15 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadMyReports value)  loadMyReports,required TResult Function( _SosSubmitted value)  sosSubmitted,required TResult Function( _ObservationSubmitted value)  observationSubmitted,required TResult Function( _ClearFeedback value)  clearFeedback,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadMyReports value)  loadMyReports,required TResult Function( _SosSubmitted value)  sosSubmitted,required TResult Function( _ObservationSubmitted value)  observationSubmitted,required TResult Function( _ClearFeedback value)  clearFeedback,required TResult Function( _ResetSafety value)  reset,}){
 final _that = this;
 switch (_that) {
 case _LoadMyReports():
 return loadMyReports(_that);case _SosSubmitted():
 return sosSubmitted(_that);case _ObservationSubmitted():
 return observationSubmitted(_that);case _ClearFeedback():
-return clearFeedback(_that);}
+return clearFeedback(_that);case _ResetSafety():
+return reset(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -101,14 +103,15 @@ return clearFeedback(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadMyReports value)?  loadMyReports,TResult? Function( _SosSubmitted value)?  sosSubmitted,TResult? Function( _ObservationSubmitted value)?  observationSubmitted,TResult? Function( _ClearFeedback value)?  clearFeedback,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadMyReports value)?  loadMyReports,TResult? Function( _SosSubmitted value)?  sosSubmitted,TResult? Function( _ObservationSubmitted value)?  observationSubmitted,TResult? Function( _ClearFeedback value)?  clearFeedback,TResult? Function( _ResetSafety value)?  reset,}){
 final _that = this;
 switch (_that) {
 case _LoadMyReports() when loadMyReports != null:
 return loadMyReports(_that);case _SosSubmitted() when sosSubmitted != null:
 return sosSubmitted(_that);case _ObservationSubmitted() when observationSubmitted != null:
 return observationSubmitted(_that);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback(_that);case _:
+return clearFeedback(_that);case _ResetSafety() when reset != null:
+return reset(_that);case _:
   return null;
 
 }
@@ -125,13 +128,14 @@ return clearFeedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadMyReports,TResult Function( String reportType,  String note)?  sosSubmitted,TResult Function( String reportType,  String targetLocation,  String description,  bool isAnonymous)?  observationSubmitted,TResult Function()?  clearFeedback,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadMyReports,TResult Function( String reportType,  String note)?  sosSubmitted,TResult Function( String reportType,  String targetLocation,  String description,  bool isAnonymous)?  observationSubmitted,TResult Function()?  clearFeedback,TResult Function()?  reset,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoadMyReports() when loadMyReports != null:
 return loadMyReports();case _SosSubmitted() when sosSubmitted != null:
 return sosSubmitted(_that.reportType,_that.note);case _ObservationSubmitted() when observationSubmitted != null:
 return observationSubmitted(_that.reportType,_that.targetLocation,_that.description,_that.isAnonymous);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _ResetSafety() when reset != null:
+return reset();case _:
   return orElse();
 
 }
@@ -149,13 +153,14 @@ return clearFeedback();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadMyReports,required TResult Function( String reportType,  String note)  sosSubmitted,required TResult Function( String reportType,  String targetLocation,  String description,  bool isAnonymous)  observationSubmitted,required TResult Function()  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadMyReports,required TResult Function( String reportType,  String note)  sosSubmitted,required TResult Function( String reportType,  String targetLocation,  String description,  bool isAnonymous)  observationSubmitted,required TResult Function()  clearFeedback,required TResult Function()  reset,}) {final _that = this;
 switch (_that) {
 case _LoadMyReports():
 return loadMyReports();case _SosSubmitted():
 return sosSubmitted(_that.reportType,_that.note);case _ObservationSubmitted():
 return observationSubmitted(_that.reportType,_that.targetLocation,_that.description,_that.isAnonymous);case _ClearFeedback():
-return clearFeedback();}
+return clearFeedback();case _ResetSafety():
+return reset();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -169,13 +174,14 @@ return clearFeedback();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadMyReports,TResult? Function( String reportType,  String note)?  sosSubmitted,TResult? Function( String reportType,  String targetLocation,  String description,  bool isAnonymous)?  observationSubmitted,TResult? Function()?  clearFeedback,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadMyReports,TResult? Function( String reportType,  String note)?  sosSubmitted,TResult? Function( String reportType,  String targetLocation,  String description,  bool isAnonymous)?  observationSubmitted,TResult? Function()?  clearFeedback,TResult? Function()?  reset,}) {final _that = this;
 switch (_that) {
 case _LoadMyReports() when loadMyReports != null:
 return loadMyReports();case _SosSubmitted() when sosSubmitted != null:
 return sosSubmitted(_that.reportType,_that.note);case _ObservationSubmitted() when observationSubmitted != null:
 return observationSubmitted(_that.reportType,_that.targetLocation,_that.description,_that.isAnonymous);case _ClearFeedback() when clearFeedback != null:
-return clearFeedback();case _:
+return clearFeedback();case _ResetSafety() when reset != null:
+return reset();case _:
   return null;
 
 }
@@ -379,6 +385,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'SafetyEvent.clearFeedback()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _ResetSafety implements SafetyEvent {
+  const _ResetSafety();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResetSafety);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'SafetyEvent.reset()';
 }
 
 

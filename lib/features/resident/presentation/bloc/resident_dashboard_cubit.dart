@@ -18,11 +18,21 @@ class ResidentDashboardCubit extends Cubit<ResidentDashboardState> {
   final GetResidentDashboardUsecase _getDashboardUsecase;
   final ToggleMaintenanceChecklistUsecase _toggleChecklistUsecase;
 
+  void reset() => emit(const ResidentDashboardState());
+
   Future<void> load({
     required String estateId,
     required String unitCode,
   }) async {
-    emit(state.copyWith(isLoading: true, errorMessage: null));
+    final isDifferentUnit =
+        state.data != null && state.data!.rapor.unitCode != unitCode;
+    emit(
+      state.copyWith(
+        isLoading: true,
+        data: isDifferentUnit ? null : state.data,
+        errorMessage: null,
+      ),
+    );
     try {
       final data = await _getDashboardUsecase(
         estateId: estateId,

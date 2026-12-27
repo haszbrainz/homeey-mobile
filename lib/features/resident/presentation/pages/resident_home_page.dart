@@ -154,7 +154,11 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
 
     return BlocBuilder<ResidentDashboardCubit, ResidentDashboardState>(
       builder: (context, state) {
-        final data = state.data;
+        final rawData = state.data;
+        final data =
+            rawData != null && rawData.rapor.unitCode == profile.unitCode
+            ? rawData
+            : null;
         final rapor = data?.rapor ?? RaporRumah.perfect(profile.unitCode ?? '');
         final tickets = context.select(
           (ResidentTicketsBloc b) => b.state.tickets,

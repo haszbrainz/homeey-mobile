@@ -60,6 +60,8 @@ class ServicesCubit extends Cubit<ServicesState> {
   final CreateServiceOrderUsecase _createOrder;
   final UpdateServiceOrderStatusUsecase _updateStatus;
 
+  void reset() => emit(const ServicesState());
+
   void load({required String unitCode}) {
     final list = _getOrders(unitCode: unitCode);
     emit(state.copyWith(orders: list));

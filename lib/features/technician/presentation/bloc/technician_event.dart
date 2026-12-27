@@ -27,4 +27,5 @@ sealed class TechnicianEvent with _$TechnicianEvent {
   const factory TechnicianEvent.finishWorkPressed(Ticket ticket) =
       _FinishWorkPressed;
   const factory TechnicianEvent.clearFeedback() = _ClearFeedback;
+  const factory TechnicianEvent.reset() = _ResetTechnician;
 }

@@ -564,24 +564,29 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<void> logout() async {
     if (!EnvConfig.isSupabaseConfigured) return;
     final user = _client.auth.currentUser;
-    if (user != null) {
-      try {
+    try {
+      if (user != null) {
         final row = await _client
             .from('profiles')
             .select('estate_id, full_name, role')
             .eq('id', user.id)
-            .maybeSingle();
+            .maybeSingle()
+            .timeout(const Duration(seconds: 2));
         if (row != null) {
           await _writeAudit(
             estateId: row['estate_id'] as String?,
             actorId: user.id,
             actorLabel: '${row['full_name']} (${row['role']})',
             action: 'Keluar (Mobile)',
-          );
+          ).timeout(const Duration(seconds: 2));
         }
+      }
+    } catch (_) {
+    } finally {
+      try {
+        await _client.auth.signOut(scope: SignOutScope.local);
       } catch (_) {}
     }
-    await _client.auth.signOut();
   }
 
   @override

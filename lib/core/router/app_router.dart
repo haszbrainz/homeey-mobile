@@ -126,7 +126,11 @@ class AppRouter {
         builder: (_, _) => const ResetPasswordPage(),
       ),
       // Penghuni
-      GoRoute(path: '/resident', builder: (_, _) => const ResidentShellPage()),
+      GoRoute(
+        path: '/resident',
+        builder: (_, _) =>
+            ResidentShellPage(key: ValueKey(_authBloc.state.profile?.id)),
+      ),
       GoRoute(
         path: '/resident/complete-profile',
         builder: (_, _) => const CompleteResidentProfilePage(),
@@ -184,7 +188,8 @@ class AppRouter {
       // Teknisi
       GoRoute(
         path: '/technician',
-        builder: (_, _) => const TechnicianTasksPage(),
+        builder: (_, _) =>
+            TechnicianTasksPage(key: ValueKey(_authBloc.state.profile?.id)),
       ),
       GoRoute(
         path: '/technician/task/:id',
@@ -193,7 +198,11 @@ class AppRouter {
         ),
       ),
       // Keamanan
-      GoRoute(path: '/security', builder: (_, _) => const SecurityPosPage()),
+      GoRoute(
+        path: '/security',
+        builder: (_, _) =>
+            SecurityPosPage(key: ValueKey(_authBloc.state.profile?.id)),
+      ),
     ],
   );
 }
