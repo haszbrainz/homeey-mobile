@@ -21,27 +21,31 @@ class _HomeNeedTile {
   const _HomeNeedTile({
     required this.label,
     required this.iconType,
-    required this.route,
+    this.route,
+    this.tabIndex,
+    this.opensAllSheet = false,
   });
 
   final String label;
   final HomeeyMenuIconType iconType;
-  final String route;
+  final String? route;
+  final int? tabIndex;
+  final bool opensAllSheet;
 }
 
-class ResidentHomePage extends StatefulWidget {
+class _MenuCategoryGroup {
+  const _MenuCategoryGroup({required this.title, required this.items});
+
+  final String title;
+  final List<_HomeNeedTile> items;
+}
+
+class ResidentHomePage extends StatelessWidget {
   const ResidentHomePage({super.key, required this.onSelectTab});
 
   final ValueChanged<int> onSelectTab;
 
-  @override
-  State<ResidentHomePage> createState() => _ResidentHomePageState();
-}
-
-class _ResidentHomePageState extends State<ResidentHomePage> {
-  int _needTab = 0; // 0 = Populer, 1 = Jasa, 2 = Perbaikan
-
-  static const List<_HomeNeedTile> _popularTiles = [
+  static const List<_HomeNeedTile> _quickMenuTiles = [
     _HomeNeedTile(
       label: 'Pesan Galon',
       iconType: HomeeyMenuIconType.galon,
@@ -71,47 +75,6 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
       label: 'Gangguan Listrik',
       iconType: HomeeyMenuIconType.gangguanListrik,
       route: '/resident/create-ticket?category=gangguan_listrik',
-    ),
-  ];
-
-  static const List<_HomeNeedTile> _serviceTiles = [
-    _HomeNeedTile(
-      label: 'Pesan Galon',
-      iconType: HomeeyMenuIconType.galon,
-      route: '/resident/service/galon_gas',
-    ),
-    _HomeNeedTile(
-      label: 'Laundry',
-      iconType: HomeeyMenuIconType.laundry,
-      route: '/resident/service/laundry',
-    ),
-    _HomeNeedTile(
-      label: 'Bersih Rumah',
-      iconType: HomeeyMenuIconType.bersihRumah,
-      route: '/resident/service/bersih_rumah',
-    ),
-    _HomeNeedTile(
-      label: 'Servis AC',
-      iconType: HomeeyMenuIconType.servisAc,
-      route: '/resident/service/servis_ac',
-    ),
-    _HomeNeedTile(
-      label: 'Taman & Rumput',
-      iconType: HomeeyMenuIconType.taman,
-      route: '/resident/service/taman_rumput',
-    ),
-    _HomeNeedTile(
-      label: 'Cuci Kendaraan',
-      iconType: HomeeyMenuIconType.cuciKendaraan,
-      route: '/resident/service/cuci_kendaraan',
-    ),
-  ];
-
-  static const List<_HomeNeedTile> _repairTiles = [
-    _HomeNeedTile(
-      label: 'Kebocoran Air',
-      iconType: HomeeyMenuIconType.kebocoranAir,
-      route: '/resident/create-ticket?category=kebocoran_air',
     ),
     _HomeNeedTile(
       label: 'Kerusakan Bangunan',
@@ -119,32 +82,187 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
       route: '/resident/create-ticket?category=kerusakan_bangunan',
     ),
     _HomeNeedTile(
-      label: 'Gangguan Listrik',
-      iconType: HomeeyMenuIconType.gangguanListrik,
-      route: '/resident/create-ticket?category=gangguan_listrik',
-    ),
-    _HomeNeedTile(
-      label: 'Kelembapan & Jamur',
-      iconType: HomeeyMenuIconType.kelembapanJamur,
-      route: '/resident/create-ticket?category=kelembapan_jamur',
-    ),
-    _HomeNeedTile(
-      label: 'Drainase & Genangan',
-      iconType: HomeeyMenuIconType.drainaseGenangan,
-      route: '/resident/create-ticket?category=drainase_genangan',
-    ),
-    _HomeNeedTile(
       label: 'Lainnya',
       iconType: HomeeyMenuIconType.lainnya,
-      route: '/resident/create-ticket?category=lainnya',
+      opensAllSheet: true,
     ),
   ];
 
-  List<_HomeNeedTile> get _currentTiles => switch (_needTab) {
-    1 => _serviceTiles,
-    2 => _repairTiles,
-    _ => _popularTiles,
-  };
+  static const List<_MenuCategoryGroup> _allServiceCategories = [
+    _MenuCategoryGroup(
+      title: 'Layanan Harian',
+      items: [
+        _HomeNeedTile(
+          label: 'Pesan Galon',
+          iconType: HomeeyMenuIconType.galon,
+          route: '/resident/service/galon_gas',
+        ),
+        _HomeNeedTile(
+          label: 'Laundry',
+          iconType: HomeeyMenuIconType.laundry,
+          route: '/resident/service/laundry',
+        ),
+        _HomeNeedTile(
+          label: 'Bersih Rumah',
+          iconType: HomeeyMenuIconType.bersihRumah,
+          route: '/resident/service/bersih_rumah',
+        ),
+        _HomeNeedTile(
+          label: 'Servis AC',
+          iconType: HomeeyMenuIconType.servisAc,
+          route: '/resident/service/servis_ac',
+        ),
+        _HomeNeedTile(
+          label: 'Taman & Rumput',
+          iconType: HomeeyMenuIconType.taman,
+          route: '/resident/service/taman_rumput',
+        ),
+        _HomeNeedTile(
+          label: 'Cuci Kendaraan',
+          iconType: HomeeyMenuIconType.cuciKendaraan,
+          route: '/resident/service/cuci_kendaraan',
+        ),
+      ],
+    ),
+    _MenuCategoryGroup(
+      title: 'Laporan Perbaikan',
+      items: [
+        _HomeNeedTile(
+          label: 'Kebocoran Air',
+          iconType: HomeeyMenuIconType.kebocoranAir,
+          route: '/resident/create-ticket?category=kebocoran_air',
+        ),
+        _HomeNeedTile(
+          label: 'Kerusakan Bangunan',
+          iconType: HomeeyMenuIconType.kerusakanBangunan,
+          route: '/resident/create-ticket?category=kerusakan_bangunan',
+        ),
+        _HomeNeedTile(
+          label: 'Gangguan Listrik',
+          iconType: HomeeyMenuIconType.gangguanListrik,
+          route: '/resident/create-ticket?category=gangguan_listrik',
+        ),
+        _HomeNeedTile(
+          label: 'Kelembapan & Jamur',
+          iconType: HomeeyMenuIconType.kelembapanJamur,
+          route: '/resident/create-ticket?category=kelembapan_jamur',
+        ),
+        _HomeNeedTile(
+          label: 'Drainase & Genangan',
+          iconType: HomeeyMenuIconType.drainaseGenangan,
+          route: '/resident/create-ticket?category=drainase_genangan',
+        ),
+        _HomeNeedTile(
+          label: 'Keluhan Lainnya',
+          iconType: HomeeyMenuIconType.lainnya,
+          route: '/resident/create-ticket?category=lainnya',
+        ),
+      ],
+    ),
+    _MenuCategoryGroup(
+      title: 'Rumah & Kawasan',
+      items: [
+        _HomeNeedTile(
+          label: 'Garansi Rumah',
+          iconType: HomeeyMenuIconType.garansi,
+          route: '/resident/warranty',
+        ),
+        _HomeNeedTile(
+          label: 'Jadwal Perawatan',
+          iconType: HomeeyMenuIconType.jadwal,
+          route: '/resident/schedule',
+        ),
+        _HomeNeedTile(
+          label: 'Info Kawasan',
+          iconType: HomeeyMenuIconType.kawasan,
+          tabIndex: 3,
+        ),
+      ],
+    ),
+  ];
+
+  void _handleTileTap(BuildContext context, _HomeNeedTile tile) {
+    if (tile.opensAllSheet) {
+      _openAllServicesSheet(context);
+      return;
+    }
+    if (tile.tabIndex != null) {
+      onSelectTab(tile.tabIndex!);
+      return;
+    }
+    if (tile.route != null) {
+      context.push(tile.route!);
+    }
+  }
+
+  void _openAllServicesSheet(BuildContext context) {
+    final hc = context.hc;
+    final maxHeight = MediaQuery.sizeOf(context).height * 0.84;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheetCtx) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxHeight),
+          child: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: .stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 16, 8),
+                child: Row(
+                  children: [
+                    IconButton(
+                      onPressed: () => Navigator.of(sheetCtx).pop(),
+                      icon: Icon(LucideIcons.x, color: hc.ink, size: 22),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Semua Layanan',
+                      style: Theme.of(
+                        sheetCtx,
+                      ).textTheme.headlineMedium?.copyWith(fontWeight: .w700),
+                    ),
+                  ],
+                ),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      for (
+                        var g = 0;
+                        g < _allServiceCategories.length;
+                        g++
+                      ) ...[
+                        if (g > 0) const SizedBox(height: 24),
+                        Text(
+                          _allServiceCategories[g].title,
+                          style: Theme.of(sheetCtx).textTheme.titleMedium
+                              ?.copyWith(fontSize: 17, fontWeight: .w700),
+                        ),
+                        const SizedBox(height: 14),
+                        _CircularMenuGrid(
+                          items: _allServiceCategories[g].items,
+                          onTap: (tile) {
+                            Navigator.of(sheetCtx).pop();
+                            _handleTileTap(context, tile);
+                          },
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +290,6 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
         final remainingMonths = HomeeyFormatters.remainingMonthsUntil(
           warrantyEnd,
         );
-        final tiles = _currentTiles;
 
         return RefreshIndicator(
           color: hc.primary,
@@ -236,7 +353,7 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
                     borderRadius: BorderRadius.circular(12),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
-                      onTap: () => widget.onSelectTab(1),
+                      onTap: () => onSelectTab(1),
                       child: SizedBox(
                         width: 48,
                         height: 48,
@@ -270,7 +387,7 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
               RaporSummaryCard(
                 rapor: rapor,
                 activeReportCount: activeTickets.length,
-                onTap: () => widget.onSelectTab(2),
+                onTap: () => onSelectTab(2),
               ),
 
               const SizedBox(height: 28),
@@ -295,121 +412,12 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              // Clean stroke-free segmented switcher: Populer | Jasa | Perbaikan
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: hc.surfaceContainer,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    for (final entry in const [
-                      (0, 'Populer'),
-                      (1, 'Jasa'),
-                      (2, 'Perbaikan'),
-                    ])
-                      Expanded(
-                        child: Material(
-                          color: _needTab == entry.$1
-                              ? hc.surface
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(8),
-                          clipBehavior: Clip.antiAlias,
-                          child: InkWell(
-                            onTap: () => setState(() => _needTab = entry.$1),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 40),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 8,
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    entry.$2,
-                                    maxLines: 1,
-                                    overflow: .ellipsis,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall
-                                        ?.copyWith(
-                                          fontSize: 13.5,
-                                          fontWeight: _needTab == entry.$1
-                                              ? .w600
-                                              : .w500,
-                                          color: _needTab == entry.$1
-                                              ? hc.primary
-                                              : hc.secondary,
-                                        ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
+              const SizedBox(height: 14),
+              // 4x2 circular menu grid (exact illustrations wrapped in clean soft circles)
+              _CircularMenuGrid(
+                items: _quickMenuTiles,
+                onTap: (tile) => _handleTileTap(context, tile),
               ),
-              const SizedBox(height: 12),
-              // Intrinsic-height 3x2 grid (never clips at 1.3x font scale)
-              for (var row = 0; row < 2; row++) ...[
-                if (row > 0) const SizedBox(height: 8),
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: .stretch,
-                    children: [
-                      for (var col = 0; col < 3; col++) ...[
-                        if (col > 0) const SizedBox(width: 8),
-                        Expanded(
-                          child: Builder(
-                            builder: (context) {
-                              final tile = tiles[row * 3 + col];
-                              return GlassCard(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 14,
-                                ),
-                                onTap: () => context.push(tile.route),
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    minHeight: 68,
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: .center,
-                                    children: [
-                                      HomeeyMenuIcon(
-                                        type: tile.iconType,
-                                        size: 36,
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Text(
-                                        tile.label,
-                                        textAlign: .center,
-                                        maxLines: 2,
-                                        overflow: .ellipsis,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelSmall
-                                            ?.copyWith(
-                                              color: hc.ink,
-                                              fontWeight: .w600,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
 
               if (activeOrders.isNotEmpty) ...[
                 const SizedBox(height: 28),
@@ -483,7 +491,7 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     TextButton(
-                      onPressed: () => widget.onSelectTab(1),
+                      onPressed: () => onSelectTab(1),
                       child: Text(
                         'Lihat semua',
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -577,7 +585,7 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
                 iconType: HomeeyMenuIconType.kawasan,
                 title: 'Info & keamanan kawasan',
                 subtitle: 'Pengumuman warga dan laporan kejadian sekitar',
-                onTap: () => widget.onSelectTab(3),
+                onTap: () => onSelectTab(3),
               ),
 
               const SizedBox(height: 20),
@@ -664,6 +672,102 @@ class _HomeListRow extends StatelessWidget {
                 Icon(LucideIcons.chevronRight, size: 18, color: hc.secondary),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CircularMenuGrid extends StatelessWidget {
+  const _CircularMenuGrid({required this.items, required this.onTap});
+
+  final List<_HomeNeedTile> items;
+  final ValueChanged<_HomeNeedTile> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final rowCount = (items.length / 4).ceil();
+    return Column(
+      children: [
+        for (var row = 0; row < rowCount; row++) ...[
+          if (row > 0) const SizedBox(height: 18),
+          Row(
+            crossAxisAlignment: .start,
+            children: [
+              for (var col = 0; col < 4; col++) ...[
+                if (col > 0) const SizedBox(width: 8),
+                Expanded(
+                  child: row * 4 + col < items.length
+                      ? _CircularMenuTile(
+                          tile: items[row * 4 + col],
+                          onTap: () => onTap(items[row * 4 + col]),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _CircularMenuTile extends StatelessWidget {
+  const _CircularMenuTile({required this.tile, required this.onTap});
+
+  final _HomeNeedTile tile;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final hc = context.hc;
+    final isDark = hc.mode == HomeeyThemeMode.dark;
+    final circleColors = isDark
+        ? const [Color(0xFF1F322E), Color(0xFF152220)]
+        : const [Color(0xFFE3F4F0), Color(0xFFF6FBFA)];
+
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(14),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+          child: Column(
+            mainAxisSize: .min,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: circleColors,
+                  ),
+                ),
+                child: Center(
+                  child: HomeeyMenuIcon(type: tile.iconType, size: 34),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                tile.label,
+                textAlign: .center,
+                maxLines: 2,
+                overflow: .ellipsis,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: hc.ink,
+                  fontSize: 12.5,
+                  fontWeight: .w500,
+                  height: 1.25,
+                ),
+              ),
+            ],
           ),
         ),
       ),
