@@ -8,7 +8,7 @@ colors:
   secondary: "#475569"
   surface: "#FFFFFF"
   on-surface: "#111827"
-  surface-container: "#F1F5F4"
+  surface-container: "#F7FAF9"
   error: "#B91C1C"
 typography:
   headline-lg:

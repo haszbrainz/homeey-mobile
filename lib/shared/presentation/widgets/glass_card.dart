@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:homeey_mobile/core/theme/homeey_theme.dart';
 
-/// Stroke-free tonal surface container (`#F1F5F4` on `#FFFFFF`, `12px` radius).
+/// Stroke-free tonal surface container (`#F7FAF9` on `#FFFFFF`, `12px` radius).
 /// Zero borders, zero drop shadows, zero glass blur per DESIGN.md.
 class GlassCard extends StatelessWidget {
   const GlassCard({

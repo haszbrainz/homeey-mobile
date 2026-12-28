@@ -304,14 +304,14 @@ void main() {
       expect(c.secondary, const Color(0xFF475569));
       expect(c.surface, const Color(0xFFFFFFFF));
       expect(c.ink, const Color(0xFF111827));
-      expect(c.surfaceContainer, const Color(0xFFF1F5F4));
+      expect(c.surfaceContainer, const Color(0xFFF7FAF9));
       expect(c.error, const Color(0xFFB91C1C));
 
       final theme = HomeeyTheme.build(HomeeyThemeMode.light);
       final inputBorder =
           theme.inputDecorationTheme.border as OutlineInputBorder;
       expect(inputBorder.borderSide, BorderSide.none);
-      expect(theme.inputDecorationTheme.fillColor, const Color(0xFFF1F5F4));
+      expect(theme.inputDecorationTheme.fillColor, const Color(0xFFF7FAF9));
     });
 
     testWidgets(
