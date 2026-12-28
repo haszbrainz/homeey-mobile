@@ -428,8 +428,10 @@ void main() {
           expect(find.text('Air'), findsOneWidget);
           expect(find.text('Listrik'), findsOneWidget);
           expect(find.text('Baik'), findsOneWidget);
-          expect(find.text('Tindakan'), findsOneWidget);
-          expect(find.text('Segera'), findsNWidgets(2));
+          expect(find.text('Cukup'), findsNWidgets(2));
+          expect(find.text('Buruk'), findsNWidgets(2));
+          expect(find.text('76'), findsNothing);
+          expect(find.textContaining('laporan aktif'), findsNothing);
           expect(tester.takeException(), isNull);
         }
       },

@@ -131,7 +131,7 @@ class _SosCountdownPageState extends State<SosCountdownPage> {
                                 '$_remaining',
                                 style: Theme.of(context).textTheme.headlineLarge
                                     ?.copyWith(
-                                      fontSize: 36,
+                                      fontSize: 20,
                                       color: Colors.white,
                                       fontFeatures: const [
                                         FontFeature.tabularFigures(),

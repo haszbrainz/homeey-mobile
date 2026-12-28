@@ -281,7 +281,7 @@ class _KpiTile extends StatelessWidget {
           Text(
             value,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              fontSize: 22,
+              fontSize: 20,
               fontWeight: .w700,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),

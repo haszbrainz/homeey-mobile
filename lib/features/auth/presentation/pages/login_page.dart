@@ -273,8 +273,8 @@ class _LoginPageState extends State<LoginPage> {
                                       style: lightTheme.textTheme.headlineLarge
                                           ?.copyWith(
                                             color: _light.ink,
-                                            fontSize: 28,
-                                            letterSpacing: -0.5,
+                                            fontSize: 20,
+                                            letterSpacing: -0.3,
                                           ),
                                     ),
                                     const SizedBox(height: 6),

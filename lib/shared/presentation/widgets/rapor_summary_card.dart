@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:homeey_mobile/core/theme/homeey_theme.dart';
 import 'package:homeey_mobile/features/resident/domain/entities/rapor_rumah.dart';
 import 'package:homeey_mobile/shared/presentation/widgets/glass_card.dart';
-import 'package:homeey_mobile/shared/presentation/widgets/status_chip.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 /// Outer Rapor Rumah summary container wrapping the overall score header and
@@ -25,6 +24,7 @@ class RaporSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hc = context.hc;
+    final overallStatus = _AreaStatusStyle.forScore(rapor.total);
 
     return GlassCard(
       backgroundColor: hc.surfaceContainer,
@@ -34,58 +34,37 @@ class RaporSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          // Header: Rapor Rumah + overall score
+          // Header: Rapor Rumah + overall status badge (tanpa angka skor & tanpa subtitle)
           Row(
-            crossAxisAlignment: .start,
+            mainAxisAlignment: .spaceBetween,
+            crossAxisAlignment: .center,
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: .start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Rapor Rumah',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                        const SizedBox(width: 8),
-                        StatusChip(
-                          label: rapor.band,
-                          tone: StatusChip.toneForBand(rapor.band),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      activeReportCount > 0
-                          ? '$activeReportCount laporan aktif sedang dipantau'
-                          : 'Semua area rumah terpantau baik',
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
+                child: Text(
+                  'Rapor Rumah',
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
               const SizedBox(width: 12),
-              Row(
-                crossAxisAlignment: .baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    '${rapor.total}',
-                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      fontSize: 32,
-                      color: hc.primary,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 5,
+                ),
+                decoration: BoxDecoration(
+                  color: overallStatus.pillBg,
+                  borderRadius: BorderRadius.circular(9999),
+                ),
+                child: Text(
+                  overallStatus.label,
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    fontSize: 12.5,
+                    fontWeight: .w700,
+                    color: overallStatus.pillInk,
                   ),
-                  Text(
-                    '/100',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: hc.secondary,
-                      fontWeight: .w600,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           ),
@@ -178,13 +157,13 @@ class _AreaStatusStyle {
     }
     if (score >= 70) {
       return const _AreaStatusStyle(
-        label: 'Tindakan',
+        label: 'Cukup',
         pillBg: Color(0xFFFEF9C3),
         pillInk: Color(0xFF854D0E),
       );
     }
     return const _AreaStatusStyle(
-      label: 'Segera',
+      label: 'Buruk',
       pillBg: Color(0xFFFEE2E2),
       pillInk: Color(0xFFB91C1C),
     );
@@ -266,7 +245,7 @@ class _AreaMetricTile extends StatelessWidget {
                               '$clamped',
                               style: Theme.of(context).textTheme.headlineLarge
                                   ?.copyWith(
-                                    fontSize: 28,
+                                    fontSize: 20,
                                     height: 1.0,
                                     color: Colors.white,
                                     fontFeatures: const [

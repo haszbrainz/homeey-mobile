@@ -169,8 +169,8 @@ class _SplashPageState extends State<SplashPage>
                                       .textTheme
                                       .headlineLarge
                                       ?.copyWith(
-                                        fontSize: 32,
-                                        letterSpacing: -0.6,
+                                        fontSize: 20,
+                                        letterSpacing: -0.3,
                                         color: hc.ink,
                                       ),
                                 ),

@@ -163,27 +163,27 @@ class HomeeyTheme {
     );
 
     final textTheme = baseText.copyWith(
-      // headline-lg: 28 / 700 / 1.2
+      // headline-lg: capped at max 20px
       headlineLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 28,
+        fontSize: 20,
         fontWeight: .w700,
-        height: 1.2,
-        letterSpacing: -0.4,
+        height: 1.25,
+        letterSpacing: -0.3,
         color: c.ink,
       ),
-      // headline-md: 20 / 600 / 1.3
+      // headline-md: section title
       headlineMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 20,
+        fontSize: 18,
         fontWeight: .w600,
         height: 1.3,
         letterSpacing: -0.2,
         color: c.ink,
       ),
       headlineSmall: GoogleFonts.plusJakartaSans(
-        fontSize: 24,
+        fontSize: 20,
         fontWeight: .w700,
         height: 1.25,
-        letterSpacing: -0.3,
+        letterSpacing: -0.2,
         color: c.ink,
       ),
       // titleMedium -> label-lg / section lead

@@ -48,7 +48,7 @@ class WarrantyPage extends StatelessWidget {
                       '$months bulan',
                       style: Theme.of(context).textTheme.headlineLarge
                           ?.copyWith(
-                            fontSize: 34,
+                            fontSize: 20,
                             color: hc.onPrimary,
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
