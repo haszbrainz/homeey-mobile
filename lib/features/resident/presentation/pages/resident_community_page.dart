@@ -53,17 +53,17 @@ class ResidentCommunityPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Hubungi Pos Keamanan saat darurat atau laporkan kejadian sekitar secara anonim.',
+                      'Hubungi Pos Keamanan saat darurat atau laporkan kejadian sekitar secara anonim',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
                     PrimaryCtaButton(
                       label: 'Panggil bantuan darurat',
                       icon: LucideIcons.siren,
                       variant: .sos,
                       onPressed: () => context.push('/resident/sos'),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 12),
                     PrimaryCtaButton(
                       label: 'Laporkan kejadian sekitar',
                       variant: .outlined,
@@ -77,7 +77,7 @@ class ResidentCommunityPage extends StatelessWidget {
                 'Pengumuman kawasan',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               ...announcements.map(
                 (ann) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
@@ -131,7 +131,7 @@ class ResidentCommunityPage extends StatelessWidget {
                 'Laporan keamanan saya',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               if (safetyState.myReports.isEmpty)
                 GlassCard(
                   child: Text(
@@ -178,7 +178,7 @@ class ResidentCommunityPage extends StatelessWidget {
                     ),
                   );
                 }),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
               GlassCard(
                 onTap: () async {
                   final messenger = ScaffoldMessenger.of(context);

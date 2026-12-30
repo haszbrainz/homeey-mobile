@@ -111,7 +111,7 @@ class _ResidentShellPageState extends State<ResidentShellPage> {
                           borderRadius: BorderRadius.circular(22),
                           child: AnimatedContainer(
                             duration: HomeeyTheme.stateChangeDuration,
-                            curve: Curves.easeOut,
+                            curve: HomeeyTheme.easeOutCurve,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 4,
                               vertical: 8,

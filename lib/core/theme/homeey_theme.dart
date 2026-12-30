@@ -143,9 +143,10 @@ class HomeeyColors extends ThemeExtension<HomeeyColors> {
 class HomeeyTheme {
   const HomeeyTheme._();
 
-  static const Duration stateChangeDuration = Duration(milliseconds: 100);
-  static const Duration surfaceEnterDuration = Duration(milliseconds: 250);
-  static const Duration surfaceExitDuration = Duration(milliseconds: 150);
+  static const Duration stateChangeDuration = Duration(milliseconds: 150);
+  static const Duration surfaceEnterDuration = Duration(milliseconds: 280);
+  static const Duration surfaceExitDuration = Duration(milliseconds: 160);
+  static const Curve easeOutCurve = Cubic(0.22, 1, 0.36, 1);
 
   static ThemeData build(HomeeyThemeMode mode) {
     final c = switch (mode) {
@@ -163,12 +164,12 @@ class HomeeyTheme {
     );
 
     final textTheme = baseText.copyWith(
-      // headline-lg: capped at max 20px
+      // headline-lg: capped at max 20px, calm weight & zero negative tracking
       headlineLarge: GoogleFonts.plusJakartaSans(
         fontSize: 20,
-        fontWeight: .w700,
+        fontWeight: .w600,
         height: 1.25,
-        letterSpacing: -0.3,
+        letterSpacing: 0,
         color: c.ink,
       ),
       // headline-md: section title
@@ -176,14 +177,14 @@ class HomeeyTheme {
         fontSize: 18,
         fontWeight: .w600,
         height: 1.3,
-        letterSpacing: -0.2,
+        letterSpacing: 0,
         color: c.ink,
       ),
       headlineSmall: GoogleFonts.plusJakartaSans(
         fontSize: 20,
-        fontWeight: .w700,
+        fontWeight: .w600,
         height: 1.25,
-        letterSpacing: -0.2,
+        letterSpacing: 0,
         color: c.ink,
       ),
       // titleMedium -> label-lg / section lead

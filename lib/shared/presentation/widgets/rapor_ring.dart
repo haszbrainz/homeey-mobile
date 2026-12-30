@@ -36,8 +36,8 @@ class RaporRing extends StatelessWidget {
           child: Text(
             '$clamped',
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-              fontSize: size * 0.30,
-              fontWeight: .w700,
+              fontSize: math.min(size * 0.28, 20.0),
+              fontWeight: .w600,
               color: textColor ?? hc.ink,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),

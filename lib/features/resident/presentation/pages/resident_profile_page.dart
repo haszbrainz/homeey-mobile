@@ -142,7 +142,7 @@ class ResidentProfilePage extends StatelessWidget {
                   _ConsentTile(
                     title: 'Gunakan sensor kondisi rumah',
                     subtitle:
-                        'Jika dimatikan, perawatan tetap berjalan dari laporan dan kunjungan rutin.',
+                        'Jika dimatikan, perawatan tetap berjalan dari laporan dan kunjungan rutin',
                     value: profile.consentSensor,
                     onChanged: state.isUpdatingPrivacy
                         ? null
@@ -158,7 +158,7 @@ class ResidentProfilePage extends StatelessWidget {
                   _ConsentTile(
                     title: 'Bagikan catatan perbaikan ke developer',
                     subtitle:
-                        'Hanya ringkasan kondisi rumah, tanpa nomor atau data pribadi Anda.',
+                        'Hanya ringkasan kondisi rumah, tanpa nomor atau data pribadi Anda',
                     value: profile.consentDeveloperTech,
                     onChanged: state.isUpdatingPrivacy
                         ? null
@@ -173,8 +173,8 @@ class ResidentProfilePage extends StatelessWidget {
                   _ConsentTile(
                     title: 'Kabar lewat WhatsApp',
                     subtitle: hasPhone
-                        ? 'Dikirim ke +$phone untuk info laporan dan pengingat perawatan.'
-                        : 'Isi nomor HP di menu Detail diri agar kabar otomatis bisa dikirim.',
+                        ? 'Dikirim ke +$phone untuk info laporan dan pengingat perawatan'
+                        : 'Isi nomor HP di menu Detail diri agar kabar otomatis bisa dikirim',
                     value: profile.consentWa,
                     onChanged: state.isUpdatingPrivacy
                         ? null

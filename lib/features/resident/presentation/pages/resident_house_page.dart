@@ -19,6 +19,18 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 class ResidentHousePage extends StatelessWidget {
   const ResidentHousePage({super.key});
 
+  static String _statusLabelForScore(int score) {
+    if (score >= 85) return 'Baik';
+    if (score >= 70) return 'Cukup';
+    return 'Buruk';
+  }
+
+  static Color _barColorForScore(int score, HomeeyColors hc) {
+    if (score >= 85) return hc.primary;
+    if (score >= 70) return const Color(0xFFD97706);
+    return hc.error;
+  }
+
   @override
   Widget build(BuildContext context) {
     final hc = context.hc;
@@ -45,11 +57,14 @@ class ResidentHousePage extends StatelessWidget {
       }),
       ('Pemeriksaan rutin 6 bulan', DateTime(2026, 5, 10), 'Program kawasan'),
       (
-        'Serah-terima unit',
+        'Serah terima unit',
         dash?.unitInfo.handoverDate ?? DateTime(2025, 11, 20),
         'Developer',
       ),
     ]..sort((a, b) => b.$2.compareTo(a.$2));
+
+    final overallLabel = _statusLabelForScore(rapor.total);
+    final overallColor = _barColorForScore(rapor.total, hc);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 108),
@@ -57,7 +72,7 @@ class ResidentHousePage extends StatelessWidget {
         Text('Rumah', style: Theme.of(context).textTheme.headlineLarge),
         const SizedBox(height: 16),
         GlassCard(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
               Row(
@@ -70,37 +85,42 @@ class ResidentHousePage extends StatelessWidget {
                           'Rapor Rumah',
                           style: Theme.of(context).textTheme.headlineMedium,
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 8),
                         StatusChip(
-                          label: rapor.band,
-                          tone: StatusChip.toneForBand(rapor.band),
+                          label: overallLabel,
+                          tone: StatusChip.toneForBand(overallLabel),
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Nilai berdasarkan catatan perawatan dan pemeriksaan rutin rumah.',
+                          'Nilai berdasarkan catatan perawatan dan pemeriksaan rutin rumah',
                           style: Theme.of(context).textTheme.labelSmall,
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 14),
-                  RaporRing(score: rapor.total, size: 76),
+                  const SizedBox(width: 16),
+                  RaporRing(
+                    score: rapor.total,
+                    size: 72,
+                    activeColor: overallColor,
+                  ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               ...areas.map((entry) {
                 final (label, score) = entry;
+                final barColor = _barColorForScore(score, hc);
                 return Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Row(
                     children: [
                       SizedBox(
-                        width: 74,
+                        width: 72,
                         child: Text(
                           label,
                           style: Theme.of(
                             context,
-                          ).textTheme.bodyMedium?.copyWith(fontWeight: .w600),
+                          ).textTheme.bodyMedium?.copyWith(fontWeight: .w500),
                         ),
                       ),
                       Expanded(
@@ -110,7 +130,7 @@ class ResidentHousePage extends StatelessWidget {
                             value: score / 100.0,
                             minHeight: 8,
                             backgroundColor: hc.surfaceContainerHigh,
-                            valueColor: AlwaysStoppedAnimation(hc.primary),
+                            valueColor: AlwaysStoppedAnimation(barColor),
                           ),
                         ),
                       ),
@@ -122,7 +142,7 @@ class ResidentHousePage extends StatelessWidget {
                           textAlign: .right,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                fontWeight: .w700,
+                                fontWeight: .w600,
                                 fontFeatures: const [
                                   FontFeature.tabularFigures(),
                                 ],
@@ -166,7 +186,7 @@ class ResidentHousePage extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         GlassCard(
           onTap: () {
             final unitCode = profile?.unitCode ?? '-';
@@ -226,17 +246,17 @@ class ResidentHousePage extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 24),
         Text(
           'Riwayat rumah',
           style: Theme.of(context).textTheme.headlineMedium,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         ...historyEntries.map(
           (item) => Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: GlassCard(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(
                 children: [
                   Expanded(

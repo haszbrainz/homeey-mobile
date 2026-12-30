@@ -39,7 +39,7 @@ class ResidentTicketsPage extends StatelessWidget {
                 mainAxisAlignment: .spaceBetween,
                 children: [
                   Text(
-                    'Laporan Saya',
+                    'Laporan saya',
                     style: Theme.of(context).textTheme.headlineLarge,
                   ),
                   Material(
@@ -148,22 +148,26 @@ class ResidentTicketsPage extends StatelessWidget {
                       ? StatusTone.warn
                       : StatusTone.info;
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.only(bottom: 12),
                     child: GlassCard(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 14,
+                      ),
                       onTap: () => context.push('/resident/ticket/${t.id}'),
                       child: Row(
                         children: [
                           Container(
-                            width: 46,
-                            height: 46,
+                            width: 44,
+                            height: 44,
                             decoration: BoxDecoration(
                               color: hc.surface,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                             child: Center(
                               child: HomeeyMenuIcon.forCategory(
                                 t.category,
-                                size: 30,
+                                size: 28,
                               ),
                             ),
                           ),
@@ -172,39 +176,34 @@ class ResidentTicketsPage extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: .start,
                               children: [
-                                Row(
-                                  children: [
-                                    Text(
-                                      'Laporan ${t.ticketNumber}',
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.labelSmall,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    StatusChip(
-                                      label: t.statusLabel,
-                                      tone: tone,
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 6),
                                 Text(
                                   '${cat.label} · ${t.location}',
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.titleMedium,
+                                  maxLines: 1,
+                                  overflow: .ellipsis,
+                                  style: Theme.of(context).textTheme.titleMedium
+                                      ?.copyWith(fontSize: 15),
                                 ),
-                                const SizedBox(height: 2),
+                                const SizedBox(height: 4),
                                 Text(
-                                  'Blok ${t.unitCode} · ${HomeeyFormatters.dateShort(t.createdAt)}',
-                                  style: Theme.of(context).textTheme.bodySmall,
+                                  'Laporan ${t.ticketNumber} · ${HomeeyFormatters.dateShort(t.createdAt)}',
+                                  maxLines: 1,
+                                  overflow: .ellipsis,
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(
+                                        fontFeatures: const [
+                                          FontFeature.tabularFigures(),
+                                        ],
+                                      ),
                                 ),
                               ],
                             ),
                           ),
+                          const SizedBox(width: 8),
+                          StatusChip(label: t.statusLabel, tone: tone),
+                          const SizedBox(width: 4),
                           Icon(
                             LucideIcons.chevronRight,
-                            size: 18,
+                            size: 16,
                             color: hc.secondary,
                           ),
                         ],

@@ -29,48 +29,51 @@ class RaporSummaryCard extends StatelessWidget {
     return GlassCard(
       backgroundColor: hc.surfaceContainer,
       borderRadius: 20,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       onTap: onTap,
       child: Column(
         crossAxisAlignment: .start,
         children: [
           // Header: Rapor Rumah + overall status badge (tanpa angka skor & tanpa subtitle)
-          Row(
-            mainAxisAlignment: .spaceBetween,
-            crossAxisAlignment: .center,
-            children: [
-              Expanded(
-                child: Text(
-                  'Rapor Rumah',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 5,
-                ),
-                decoration: BoxDecoration(
-                  color: overallStatus.pillBg,
-                  borderRadius: BorderRadius.circular(9999),
-                ),
-                child: Text(
-                  overallStatus.label,
-                  maxLines: 1,
-                  overflow: .ellipsis,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    fontSize: 12.5,
-                    fontWeight: .w700,
-                    color: overallStatus.pillInk,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Row(
+              mainAxisAlignment: .spaceBetween,
+              crossAxisAlignment: .center,
+              children: [
+                Expanded(
+                  child: Text(
+                    'Rapor Rumah',
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: overallStatus.pillBg,
+                    borderRadius: BorderRadius.circular(9999),
+                  ),
+                  child: Text(
+                    overallStatus.label,
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      fontSize: 12,
+                      fontWeight: .w600,
+                      color: overallStatus.pillInk,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
 
-          // 2x2 colorful area metric cards (stroke-free, intrinsic height)
+          // 2x2 colorful area metric cards (stroke-free, nested radius 20 - 8 = 12)
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: .stretch,
@@ -85,7 +88,7 @@ class RaporSummaryCard extends StatelessWidget {
                     motif: _TileMotif.roofTiles,
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Expanded(
                   child: _AreaMetricTile(
                     title: 'Dinding',
@@ -99,7 +102,7 @@ class RaporSummaryCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: .stretch,
@@ -114,7 +117,7 @@ class RaporSummaryCard extends StatelessWidget {
                     motif: _TileMotif.waterWaves,
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Expanded(
                   child: _AreaMetricTile(
                     title: 'Listrik',
@@ -193,7 +196,7 @@ class _AreaMetricTile extends StatelessWidget {
     final status = _AreaStatusStyle.forScore(clamped);
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -205,14 +208,14 @@ class _AreaMetricTile extends StatelessWidget {
         child: CustomPaint(
           painter: _TileBackdropPainter(motif: motif),
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: .start,
               mainAxisAlignment: .spaceBetween,
               children: [
                 Row(
                   children: [
-                    Icon(icon, size: 17, color: Colors.white),
+                    Icon(icon, size: 16, color: Colors.white),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -223,13 +226,13 @@ class _AreaMetricTile extends StatelessWidget {
                             ?.copyWith(
                               fontSize: 15,
                               color: Colors.white,
-                              fontWeight: .w700,
+                              fontWeight: .w600,
                             ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 Row(
                   crossAxisAlignment: .end,
                   children: [
@@ -269,7 +272,7 @@ class _AreaMetricTile extends StatelessWidget {
                     // Status pill di kanan bawah (Hijau / Kuning / Merah, tanpa titik)
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
+                        horizontal: 8,
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
@@ -282,7 +285,7 @@ class _AreaMetricTile extends StatelessWidget {
                         overflow: .ellipsis,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           fontSize: 11,
-                          fontWeight: .w700,
+                          fontWeight: .w600,
                           color: status.pillInk,
                         ),
                       ),

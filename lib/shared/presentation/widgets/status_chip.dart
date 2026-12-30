@@ -16,7 +16,7 @@ class StatusChip extends StatelessWidget {
 
   static StatusTone toneForBand(String band) => switch (band) {
     'Baik' => StatusTone.ok,
-    'Perlu Cek' => StatusTone.warn,
+    'Cukup' || 'Perlu Cek' => StatusTone.warn,
     _ => StatusTone.danger,
   };
 
